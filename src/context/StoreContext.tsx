@@ -8,10 +8,22 @@ import {
   useRef,
   type ReactNode,
 } from 'react'
-import type { CartLine, DataProvider, Product, StoreData } from '../core/schema'
+import type { CartLine, DataProvider, Product, StoreData, WishlistEntry } from '../core/schema'
 import { translate } from '../core/i18n/translate'
 import { cartTotals, reconcileCart } from '../core/cart'
 import { createProductSearch } from '../core/search'
+import { CustomerAuthProvider, useCustomerAuth } from './CustomerAuthContext'
+
+function readWishlist(key: string): WishlistEntry[] {
+  try {
+    const data: unknown = JSON.parse(localStorage.getItem(key) || '[]')
+    return Array.isArray(data)
+      ? data.filter((v): v is WishlistEntry => Boolean(v && typeof v.productId === 'string'))
+      : []
+  } catch {
+    return []
+  }
+}
 
 function readCart(key: string): CartLine[] {
   try {
@@ -90,11 +102,34 @@ function useStoreValue(data: StoreData, provider: DataProvider) {
       ),
     [data.config],
   )
+  const { sessionToken } = useCustomerAuth()
   const key = `electroerp:cart:${data.config.storeId}`
+  const wishlistKey = `electroerp:wishlist:${data.config.storeId}`
   const [cart, setCart] = useState(() =>
     data.snapshot ? [] : reconcileCart(readCart(key), data.products),
   )
+  const [wishlist, setWishlist] = useState<WishlistEntry[]>(() =>
+    data.snapshot ? [] : readWishlist(wishlistKey),
+  )
+  const [selectedShippingAmount, setSelectedShippingAmount] = useState<number | null>(null)
   const restored = useRef(!data.snapshot)
+  useEffect(() => {
+    if (!sessionToken || data.snapshot || !provider.getWishlist) return
+    const ctrl = new AbortController()
+    provider
+      .getWishlist(sessionToken, ctrl.signal)
+      .then((res) => setWishlist(res.items || []))
+      .catch(() => {})
+    return () => ctrl.abort()
+  }, [sessionToken, data.snapshot, provider])
+  useEffect(() => {
+    if (data.snapshot) return
+    try {
+      localStorage.setItem(wishlistKey, JSON.stringify(wishlist))
+    } catch {
+      /* ignore */
+    }
+  }, [wishlist, wishlistKey, data.snapshot])
   useEffect(() => {
     setCart((previous) => {
       const next = reconcileCart(previous, products)
@@ -154,6 +189,49 @@ function useStoreValue(data: StoreData, provider: DataProvider) {
         products,
       ),
     )
+  const isWishlisted = useCallback(
+    (productId: string) => wishlist.some((item) => item.productId === productId),
+    [wishlist],
+  )
+  const toggleWishlist = useCallback(
+    async (productId: string, variantId?: string) => {
+      const exists = wishlist.some((item) => item.productId === productId)
+      if (exists) {
+        setWishlist((prev) => prev.filter((item) => item.productId !== productId))
+        if (sessionToken && provider.removeWishlistItem) {
+          try {
+            const res = await provider.removeWishlistItem(sessionToken, productId)
+            setWishlist(res.items)
+          } catch {
+            // Keep optimistic state
+          }
+        }
+      } else {
+        setWishlist((prev) => [
+          { productId, variantId, createdAt: new Date().toISOString() },
+          ...prev,
+        ])
+        if (sessionToken && provider.addWishlistItem) {
+          try {
+            const res = await provider.addWishlistItem(sessionToken, { productId, variantId })
+            setWishlist(res.items)
+          } catch {
+            // Keep optimistic state
+          }
+        }
+      }
+    },
+    [wishlist, sessionToken, provider],
+  )
+  const baseTotals = cartTotals(cart, products, data.config.checkout)
+  const totals =
+    selectedShippingAmount !== null
+      ? {
+          subtotal: baseTotals.subtotal,
+          shipping: selectedShippingAmount,
+          total: baseTotals.subtotal + selectedShippingAmount,
+        }
+      : baseTotals
   return {
     ...data,
     t,
@@ -166,14 +244,20 @@ function useStoreValue(data: StoreData, provider: DataProvider) {
     addToCart,
     updateQuantity,
     clearCart: () => setCart([]),
+    wishlist,
+    wishlistCount: wishlist.length,
+    isWishlisted,
+    toggleWishlist,
+    selectedShippingAmount,
+    setSelectedShippingAmount,
     search,
     notice,
-    totals: cartTotals(cart, products, data.config.checkout),
+    totals,
     count: cart.reduce((sum, item) => sum + item.quantity, 0),
   }
 }
 const StoreContext = createContext<ReturnType<typeof useStoreValue> | null>(null)
-export function StoreProvider({
+function StoreInnerProvider({
   data,
   provider,
   children,
@@ -184,6 +268,27 @@ export function StoreProvider({
 }) {
   const value = useStoreValue(data, provider)
   return <StoreContext.Provider value={value}>{children}</StoreContext.Provider>
+}
+export function StoreProvider({
+  data,
+  provider,
+  children,
+}: {
+  data: StoreData
+  provider: DataProvider
+  children: ReactNode
+}) {
+  return (
+    <CustomerAuthProvider
+      storeId={data.config.storeId}
+      provider={provider}
+      snapshot={data.snapshot}
+    >
+      <StoreInnerProvider data={data} provider={provider}>
+        {children}
+      </StoreInnerProvider>
+    </CustomerAuthProvider>
+  )
 }
 export function useStore() {
   const context = useContext(StoreContext)

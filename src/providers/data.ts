@@ -2,6 +2,7 @@ import type { StorefrontEngine } from '../engine/registry'
 import { z } from 'zod'
 import { resolveMedia } from '../core/config/media'
 import type { NormalizeOptions } from '../core/config/normalize'
+import { attachCommerceProvider, recordMockOrder } from './commerce'
 import {
   categorySchema,
   configSchema,
@@ -34,6 +35,14 @@ const bootstrapSchema = z.discriminatedUnion('mode', [
     queryUrl: z.string().optional(),
     resolveUrl: z.string().optional(),
     routesUrl: z.string().optional(),
+    shippingRatesUrl: z.string().optional(),
+    authLoginUrl: z.string().optional(),
+    authRegisterUrl: z.string().optional(),
+    authLogoutUrl: z.string().optional(),
+    authSessionUrl: z.string().optional(),
+    profileUrl: z.string().optional(),
+    customerOrdersUrl: z.string().optional(),
+    wishlistUrl: z.string().optional(),
     catalogCoverage: z.enum(['complete', 'partial']).default('partial'),
   }),
 ])
@@ -102,7 +111,7 @@ export async function createProvider(
   let currentStore: StoreData | undefined
   let mediaBase: string | undefined
   const normalizeMedia = (raw: unknown) =>
-    currentStore?.config.engine && mediaBase ? resolveMedia(raw, mediaBase) : raw
+    currentStore?.config.engine && mediaBase ? resolveMedia(raw, mediaBase, true) : raw
   const cacheKey = (slug: string, locale = currentStore?.config.locale ?? 'en-US') =>
     locale + '|' + slug
   const cache = new Map<string, z.infer<typeof productSchema>>()
@@ -122,7 +131,7 @@ export async function createProvider(
       let catalog = originalCatalog
       const rawConfig = config as { version?: number; routing?: { basePath?: string } }
       mediaBase = new URL(
-        rawConfig.version === 2 ? (rawConfig.routing?.basePath ?? '/') : import.meta.env.BASE_URL,
+        rawConfig.version === 2 && rawConfig.routing?.basePath && rawConfig.routing.basePath !== '/' ? `${rawConfig.routing.basePath.replace(/\/$/, '')}/` : import.meta.env.BASE_URL,
         document.baseURI,
       ).href
       if (bootstrap.mode === 'api' && rawConfig.version === 2) {
@@ -172,10 +181,10 @@ export async function createProvider(
       }
       currentStore = await validateStore(
         config,
-        rawConfig.version === 2 ? resolveMedia(catalog, mediaBase) : catalog,
+        rawConfig.version === 2 ? resolveMedia(catalog, mediaBase, true) : catalog,
         {
           mode: bootstrap.mode,
-          configUrl: resolve(bootstrap.configUrl),
+          configUrl: mediaBase || resolve(bootstrap.configUrl),
           registry: engine,
           catalogCoverage: bootstrap.mode === 'mock' ? 'complete' : bootstrap.catalogCoverage,
         },
@@ -229,13 +238,27 @@ export async function createProvider(
     },
     async placeOrder(input: OrderInput, signal) {
       if (bootstrap.mode === 'api') {
+        const headers: Record<string, string> = {
+          'Content-Type': 'application/json',
+          'Idempotency-Key': input.idempotencyKey,
+        }
+        if (input.sessionToken) headers['X-Storefront-Session'] = input.sessionToken
         const response = await readJson(resolve(bootstrap.ordersUrl), signal, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Idempotency-Key': input.idempotencyKey },
+          headers,
           body: JSON.stringify(input),
         })
         return z
-          .object({ id: z.string().min(1), status: z.literal('received'), message: z.string() })
+          .object({
+            id: z.string().min(1),
+            orderNumber: z.string().optional(),
+            status: z.literal('received'),
+            paymentStatus: z.string().optional(),
+            paymentMethodLabel: z.string().optional(),
+            paymentInstructions: z.string().optional(),
+            paymentRedirectUrl: z.string().optional(),
+            message: z.string(),
+          })
           .parse(response)
       }
       if (signal?.aborted) throw new DOMException('Aborted', 'AbortError')
@@ -243,23 +266,58 @@ export async function createProvider(
       if (existing) return existing
       if (!currentStore || input.storeId !== currentStore.config.storeId || !input.items.length)
         throw new Error('Your bag is empty or the store is unavailable.')
+      let subtotal = 0
+      const orderItems = []
       for (const item of input.items) {
-        const variant = currentStore.products
-          .find((p) => p.id === item.productId)
-          ?.variants.find((v) => v.id === item.variantId)
+        const product = currentStore.products.find((p) => p.id === item.productId)
+        const variant = product?.variants.find((v) => v.id === item.variantId)
         if (
+          !product ||
           !variant ||
           !Number.isInteger(item.quantity) ||
           item.quantity < 1 ||
           item.quantity > variant.stock
         )
           throw new Error('An item is no longer available in the requested quantity.')
+        subtotal += variant.price * item.quantity
+        orderItems.push({
+          productId: product.id,
+          variantId: variant.id,
+          sku: variant.sku,
+          name: product.name,
+          image: variant.image || product.images[0],
+          quantity: item.quantity,
+          unitPrice: variant.price,
+          lineTotal: variant.price * item.quantity,
+        })
       }
+      const orderId = `DEMO-${crypto.randomUUID().slice(0, 8).toUpperCase()}`
       const result = {
-        id: `DEMO-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
+        id: orderId,
+        orderNumber: orderId,
         status: 'demo' as const,
+        paymentStatus: 'demo',
         message: 'This is a demonstration. No payment was collected and no order was sent.',
       }
+      recordMockOrder(currentStore.config.storeId, {
+        id: orderId,
+        orderNumber: orderId,
+        status: 'demo',
+        paymentMethodId: input.paymentMethodId || 'cod',
+        paymentMethodLabel: input.paymentMethodId || 'Demo Payment',
+        paymentStatus: 'demo',
+        shippingMethodId: input.shippingMethodId || 'standard',
+        shippingMethodLabel: input.shippingMethodId || 'Standard Delivery',
+        currency: currentStore.config.currency,
+        subtotal,
+        shipping: 0,
+        tax: 0,
+        total: subtotal,
+        customer: input.customer as unknown as Record<string, unknown>,
+        items: orderItems,
+        createdAt: new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      })
       orders.set(input.idempotencyKey, result)
       return result
     },
@@ -345,5 +403,12 @@ export async function createProvider(
       if ((category.slug ?? category.id) !== slug) throw new Error('Unexpected category lookup')
       return category
     }
+  attachCommerceProvider({
+    provider,
+    mode: bootstrap.mode,
+    urls: bootstrap.mode === 'api' ? bootstrap : {},
+    resolve,
+    getCurrentStore: () => currentStore,
+  })
   return provider
 }

@@ -29,7 +29,7 @@ export const destinationSchema = z.discriminatedUnion('kind', [
   z.strictObject({ kind: z.literal('section'), pageId: idSchema, sectionId: idSchema }),
   z.strictObject({
     kind: z.literal('system'),
-    route: z.enum(['catalog', 'cart', 'checkout']),
+    route: z.enum(['catalog', 'cart', 'checkout', 'wishlist', 'account', 'login', 'register', 'orders']),
     query: z
       .partialRecord(
         z.enum(['q', 'category', 'brand', 'collection', 'stock', 'price', 'sort']),

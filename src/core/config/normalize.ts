@@ -98,7 +98,7 @@ function validateConfig(
     }
   const raw = (
     (input as { version?: number }).version === 2 && options.configUrl
-      ? resolveMedia(input, options.configUrl)
+      ? resolveMedia(input, options.configUrl, true)
       : input
   ) as Record<string, unknown>
   if (raw.version === 1) {

@@ -28,6 +28,11 @@ const Product = lazy(() => import('../pages/Product'))
 const Cart = lazy(() => import('../pages/Cart'))
 const Checkout = lazy(() => import('../pages/Checkout'))
 const Information = lazy(() => import('../pages/Information'))
+const Wishlist = lazy(() => import('../pages/Wishlist'))
+const AccountLogin = lazy(() => import('../pages/AccountLogin'))
+const AccountRegister = lazy(() => import('../pages/AccountRegister'))
+const AccountDashboard = lazy(() => import('../pages/AccountDashboard'))
+const AccountOrders = lazy(() => import('../pages/AccountOrders'))
 function Loading() {
   const t = useText()
   return (
@@ -210,6 +215,31 @@ export function ApplicationContent({
                   path={prefix + 'checkout'}
                   element={<Checkout />}
                 />,
+                <Route
+                  key={prefix + 'wishlist'}
+                  path={prefix + 'wishlist'}
+                  element={<Wishlist />}
+                />,
+                <Route
+                  key={prefix + 'account'}
+                  path={prefix + 'account'}
+                  element={<AccountDashboard />}
+                />,
+                <Route
+                  key={prefix + 'account-login'}
+                  path={prefix + 'account/login'}
+                  element={<AccountLogin />}
+                />,
+                <Route
+                  key={prefix + 'account-register'}
+                  path={prefix + 'account/register'}
+                  element={<AccountRegister />}
+                />,
+                <Route
+                  key={prefix + 'account-orders'}
+                  path={prefix + 'account/orders'}
+                  element={<AccountOrders />}
+                />,
               ])}
               {!engine &&
                 ['story', 'shipping', 'contact'].map((path) => (
@@ -233,7 +263,7 @@ export default function EngineApplication({
 }) {
   const Router = data.config.engine?.routing.mode === 'history' ? BrowserRouter : HashRouter
   const basename =
-    data.config.engine?.routing.mode === 'history' ? data.config.engine.routing.basePath : '/'
+    data.config.engine?.routing.mode === 'history' ? (data.config.engine.routing.basePath && data.config.engine.routing.basePath !== '/' ? data.config.engine.routing.basePath : import.meta.env.BASE_URL?.replace(/\/$/, '') || '/') : '/'
   return (
     <Router basename={basename}>
       <ApplicationContent data={data} provider={provider} />

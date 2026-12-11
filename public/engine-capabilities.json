@@ -155,7 +155,16 @@
                           "kind": { "type": "string", "const": "system" },
                           "route": {
                             "type": "string",
-                            "enum": ["catalog", "cart", "checkout"]
+                            "enum": [
+                              "catalog",
+                              "cart",
+                              "checkout",
+                              "wishlist",
+                              "account",
+                              "login",
+                              "register",
+                              "orders"
+                            ]
                           },
                           "query": {
                             "type": "object",
@@ -323,7 +332,16 @@
                           "kind": { "type": "string", "const": "system" },
                           "route": {
                             "type": "string",
-                            "enum": ["catalog", "cart", "checkout"]
+                            "enum": [
+                              "catalog",
+                              "cart",
+                              "checkout",
+                              "wishlist",
+                              "account",
+                              "login",
+                              "register",
+                              "orders"
+                            ]
                           },
                           "query": {
                             "type": "object",
@@ -754,7 +772,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -788,7 +811,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -822,7 +850,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -856,7 +889,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -869,7 +907,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -938,7 +983,16 @@
             "additionalProperties": false
           }
         },
-        "required": ["id", "type", "eyebrow", "title", "description", "image", "imageAlt", "cta"],
+        "required": [
+          "id",
+          "type",
+          "eyebrow",
+          "title",
+          "description",
+          "image",
+          "imageAlt",
+          "cta"
+        ],
         "additionalProperties": false
       }
     },
@@ -1101,7 +1155,16 @@
                           "kind": { "type": "string", "const": "system" },
                           "route": {
                             "type": "string",
-                            "enum": ["catalog", "cart", "checkout"]
+                            "enum": [
+                              "catalog",
+                              "cart",
+                              "checkout",
+                              "wishlist",
+                              "account",
+                              "login",
+                              "register",
+                              "orders"
+                            ]
                           },
                           "query": {
                             "type": "object",
@@ -1524,7 +1587,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -1558,7 +1626,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -1592,7 +1665,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -1626,7 +1704,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -1639,7 +1722,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -2086,7 +2176,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -2120,7 +2215,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -2154,7 +2254,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -2188,7 +2293,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -2201,7 +2311,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -2416,7 +2533,16 @@
                           "kind": { "type": "string", "const": "system" },
                           "route": {
                             "type": "string",
-                            "enum": ["catalog", "cart", "checkout"]
+                            "enum": [
+                              "catalog",
+                              "cart",
+                              "checkout",
+                              "wishlist",
+                              "account",
+                              "login",
+                              "register",
+                              "orders"
+                            ]
                           },
                           "query": {
                             "type": "object",
@@ -2584,7 +2710,16 @@
                           "kind": { "type": "string", "const": "system" },
                           "route": {
                             "type": "string",
-                            "enum": ["catalog", "cart", "checkout"]
+                            "enum": [
+                              "catalog",
+                              "cart",
+                              "checkout",
+                              "wishlist",
+                              "account",
+                              "login",
+                              "register",
+                              "orders"
+                            ]
                           },
                           "query": {
                             "type": "object",
@@ -3006,7 +3141,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -3040,7 +3180,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -3074,7 +3219,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -3108,7 +3258,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -3121,7 +3276,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -3311,7 +3473,16 @@
                           "kind": { "type": "string", "const": "system" },
                           "route": {
                             "type": "string",
-                            "enum": ["catalog", "cart", "checkout"]
+                            "enum": [
+                              "catalog",
+                              "cart",
+                              "checkout",
+                              "wishlist",
+                              "account",
+                              "login",
+                              "register",
+                              "orders"
+                            ]
                           },
                           "query": {
                             "type": "object",
@@ -3733,7 +3904,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -3767,7 +3943,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -3801,7 +3982,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -3835,7 +4021,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -3848,7 +4039,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -4294,7 +4492,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -4328,7 +4531,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -4362,7 +4570,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -4396,7 +4609,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -4409,7 +4627,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -4852,7 +5077,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -4886,7 +5116,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -4920,7 +5155,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -4954,7 +5194,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -4967,7 +5212,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -5377,7 +5629,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -5411,7 +5668,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -5445,7 +5707,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -5479,7 +5746,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -5492,7 +5764,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -5924,7 +6203,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -5958,7 +6242,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -5992,7 +6281,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -6026,7 +6320,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -6039,7 +6338,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -6468,7 +6774,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -6502,7 +6813,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -6536,7 +6852,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -6570,7 +6891,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -6583,7 +6909,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -7016,7 +7349,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -7050,7 +7388,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -7084,7 +7427,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -7118,7 +7466,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -7131,7 +7484,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -7278,7 +7638,16 @@
                             "kind": { "type": "string", "const": "system" },
                             "route": {
                               "type": "string",
-                              "enum": ["catalog", "cart", "checkout"]
+                              "enum": [
+                                "catalog",
+                                "cart",
+                                "checkout",
+                                "wishlist",
+                                "account",
+                                "login",
+                                "register",
+                                "orders"
+                              ]
                             },
                             "query": {
                               "type": "object",
@@ -7725,7 +8094,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -7759,7 +8133,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -7793,7 +8172,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -7827,7 +8211,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -7840,7 +8229,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -8271,7 +8667,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -8305,7 +8706,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -8339,7 +8745,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -8373,7 +8784,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -8386,7 +8802,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -8532,7 +8955,16 @@
                             "kind": { "type": "string", "const": "system" },
                             "route": {
                               "type": "string",
-                              "enum": ["catalog", "cart", "checkout"]
+                              "enum": [
+                                "catalog",
+                                "cart",
+                                "checkout",
+                                "wishlist",
+                                "account",
+                                "login",
+                                "register",
+                                "orders"
+                              ]
                             },
                             "query": {
                               "type": "object",
@@ -8973,7 +9405,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -9007,7 +9444,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -9041,7 +9483,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -9075,7 +9522,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -9088,7 +9540,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -9547,7 +10006,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -9581,7 +10045,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -9615,7 +10084,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -9649,7 +10123,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -9662,7 +10141,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -9752,7 +10238,10 @@
                   "maxItems": 10,
                   "type": "array",
                   "items": {
-                    "anyOf": [{ "type": "string", "maxLength": 20000 }, { "type": "boolean" }]
+                    "anyOf": [
+                      { "type": "string", "maxLength": 20000 },
+                      { "type": "boolean" }
+                    ]
                   }
                 }
               },
@@ -10102,7 +10591,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -10136,7 +10630,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -10170,7 +10669,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -10204,7 +10708,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -10217,7 +10726,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -10373,7 +10889,16 @@
                             "kind": { "type": "string", "const": "system" },
                             "route": {
                               "type": "string",
-                              "enum": ["catalog", "cart", "checkout"]
+                              "enum": [
+                                "catalog",
+                                "cart",
+                                "checkout",
+                                "wishlist",
+                                "account",
+                                "login",
+                                "register",
+                                "orders"
+                              ]
                             },
                             "query": {
                               "type": "object",
@@ -10815,7 +11340,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -10849,7 +11379,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -10883,7 +11418,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -10917,7 +11457,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -10930,7 +11475,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",
@@ -11050,7 +11602,14 @@
               "sort": {
                 "default": "featured",
                 "type": "string",
-                "enum": ["featured", "price-low", "price-high", "name", "newest", "discount"]
+                "enum": [
+                  "featured",
+                  "price-low",
+                  "price-high",
+                  "name",
+                  "newest",
+                  "discount"
+                ]
               },
               "limit": {
                 "default": 12,
@@ -11414,7 +11973,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -11448,7 +12012,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -11482,7 +12051,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -11516,7 +12090,12 @@
                             },
                             "transform": {
                               "type": "string",
-                              "enum": ["none", "uppercase", "lowercase", "capitalize"]
+                              "enum": [
+                                "none",
+                                "uppercase",
+                                "lowercase",
+                                "capitalize"
+                              ]
                             }
                           },
                           "additionalProperties": false
@@ -11529,7 +12108,14 @@
                     "type": "object",
                     "propertyNames": {
                       "type": "string",
-                      "enum": ["button", "input", "card", "dropdown", "header", "footer"]
+                      "enum": [
+                        "button",
+                        "input",
+                        "card",
+                        "dropdown",
+                        "header",
+                        "footer"
+                      ]
                     },
                     "additionalProperties": {
                       "type": "object",

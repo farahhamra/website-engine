@@ -1,8 +1,9 @@
 import { lazy, Suspense } from 'react'
 import { useText } from '../core/i18n/useText'
 import { Link } from '../components/StoreRouterLink'
-import { ArrowUpRight, CircleDot, Menu, Search, ShoppingBag, X } from 'lucide-react'
+import { ArrowUpRight, CircleDot, Heart, Menu, Search, ShoppingBag, User, X } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
+import { useCustomerAuth } from '../context/CustomerAuthContext'
 import { StoreLink } from '../components/Shared'
 import { NavigationDropdown } from '../components/NavigationDropdown'
 import type { HeaderProps, ProductsSection, CategoriesSection } from './types'
@@ -76,7 +77,10 @@ export function HeaderActions({
 }: HeaderProps & { showSearch?: boolean }) {
   const t = useText()
 
-  const { count, config } = useStore()
+  const { count, wishlistCount, config } = useStore()
+  const { customer } = useCustomerAuth()
+  const accountsEnabled = config.customerAccounts?.enabled !== false
+  const wishlistEnabled = config.customerAccounts?.enableWishlist !== false
   return (
     <div className="header-actions">
       {showSearch && config.presentation.header.showSearch && (
@@ -84,6 +88,25 @@ export function HeaderActions({
           <Search size={20} />
           <span>{t('Search')}</span>
         </button>
+      )}
+      {wishlistEnabled && (
+        <Link
+          to="/wishlist"
+          className="header-icon-link"
+          aria-label={t('Wishlist, {value0} items', { value0: wishlistCount })}
+        >
+          <Heart size={19} />
+          {wishlistCount > 0 && <span className="bag-count">{wishlistCount}</span>}
+        </Link>
+      )}
+      {accountsEnabled && (
+        <Link
+          to={customer ? '/account' : '/account/login'}
+          className="header-icon-link"
+          aria-label={customer ? t('My account') : t('Sign in')}
+        >
+          <User size={19} />
+        </Link>
       )}
       <Link
         to="/cart"

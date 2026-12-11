@@ -4,6 +4,7 @@ import type { CSSProperties } from 'react'
 import { useStore } from '../context/StoreContext'
 import type { Section } from '../core/schema'
 import { ProductCard, StoreLink } from '../components/Shared'
+import { CategoryVisual } from '../components/CategoryVisual'
 import { CollectionLink, useSectionCategories, useSectionProducts } from './shared'
 import type { BannerSection, CategoriesSection, HeroSection, ProductsSection } from './types'
 
@@ -110,13 +111,13 @@ export function Categories({ section }: { section: CategoriesSection }) {
           } as CSSProperties
         }
       >
-        {categories.map((category) => (
+        {categories.map((category, i) => (
           <StoreLink
             className="config-category"
             key={category.id}
             href={`/catalog?category=${category.id}`}
           >
-            <img src={category.image} alt="" width="600" height="520" loading="lazy" />
+            <CategoryVisual name={category.name} image={category.image} index={i} />
             <div>
               <h3>{category.name}</h3>
               <p>{category.description}</p>

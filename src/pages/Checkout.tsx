@@ -1,25 +1,76 @@
 import { useText } from '../core/i18n/useText'
-import { useEffect, useRef, useState, type FormEvent } from 'react'
+import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react'
 import { Link } from '../components/StoreRouterLink'
-import { ArrowLeft, ArrowRight, Check, ShieldCheck } from 'lucide-react'
+import {
+  ArrowLeft,
+  ArrowRight,
+  Banknote,
+  Check,
+  CreditCard,
+  ShieldCheck,
+  Smartphone,
+  Truck,
+} from 'lucide-react'
 import { useStore } from '../context/StoreContext'
-import { EmptyState } from '../components/Shared'
+import { useCustomerAuth } from '../context/CustomerAuthContext'
+import { EmptyState, Money } from '../components/Shared'
 import { OrderSummary } from './Cart'
 import { Dropdown } from '../components/Dropdown'
-import type { Customer, OrderResult } from '../core/schema'
+import {
+  resolveLabelText,
+  type Customer,
+  type OrderResult,
+  type PaymentMethodConfig,
+  type ShippingRateOption,
+} from '../core/schema'
+
+function getEnabledPaymentMethods(config: ReturnType<typeof useStore>['config']): PaymentMethodConfig[] {
+  const configured = config.checkout.paymentMethods
+  if (configured && configured.length > 0) {
+    return configured.filter((m) => m.enabled !== false)
+  }
+  return [
+    {
+      id: 'cod',
+      kind: 'cod',
+      label: 'Cash on Delivery',
+      description: 'Pay in cash when your order arrives',
+      feeMinor: 0,
+      enabled: true,
+    },
+    {
+      id: 'visa',
+      kind: 'visa',
+      label: 'Pay with Visa / Card',
+      description: 'Secure card payment',
+      feeMinor: 0,
+      enabled: true,
+    },
+  ]
+}
 
 export default function Checkout() {
   const t = useText()
+  const { cart, config, provider, clearCart, totals, setSelectedShippingAmount } = useStore()
+  const { customer: signedInCustomer, sessionToken } = useCustomerAuth()
 
-  const { cart, config, provider, clearCart } = useStore()
   const [customer, setCustomer] = useState<Customer>({
     name: '',
     email: '',
     phone: '',
     address: '',
     city: '',
-    country: '',
+    country: config.checkout.countries[0] || '',
   })
+  const [shippingOptions, setShippingOptions] = useState<ShippingRateOption[]>([])
+  const [selectedShippingId, setSelectedShippingId] = useState<string>('')
+  const [loadingShipping, setLoadingShipping] = useState(false)
+
+  const paymentMethods = useMemo(() => getEnabledPaymentMethods(config), [config])
+  const [selectedPaymentId, setSelectedPaymentId] = useState<string>(
+    () => paymentMethods[0]?.id || 'cod',
+  )
+  const [paymentReference, setPaymentReference] = useState('')
   const [errors, setErrors] = useState<Partial<Record<keyof Customer, string>>>({})
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
@@ -27,10 +78,68 @@ export default function Checkout() {
   const submitting = useRef(false)
   const request = useRef<AbortController | null>(null)
   const attempt = useRef({ fingerprint: '', key: '' })
-  useEffect(() => () => request.current?.abort(), [])
+
+  useEffect(() => {
+    if (!signedInCustomer) return
+    setCustomer((prev) => ({
+      name: prev.name || signedInCustomer.fullName || '',
+      email: prev.email || signedInCustomer.email || '',
+      phone: prev.phone || signedInCustomer.phone || '',
+      address: prev.address || signedInCustomer.defaultAddress || '',
+      city: prev.city || signedInCustomer.defaultCity || '',
+      country:
+        prev.country ||
+        (config.checkout.countries.includes(signedInCustomer.defaultCountry)
+          ? signedInCustomer.defaultCountry
+          : config.checkout.countries[0] || ''),
+    }))
+  }, [signedInCustomer, config.checkout.countries])
+
+  useEffect(() => {
+    if (!paymentMethods.some((m) => m.id === selectedPaymentId) && paymentMethods[0]) {
+      setSelectedPaymentId(paymentMethods[0].id)
+    }
+  }, [paymentMethods, selectedPaymentId])
+
+  useEffect(() => {
+    if (!cart.length || !provider.quoteShipping) return
+    const ctrl = new AbortController()
+    setLoadingShipping(true)
+    provider
+      .quoteShipping(
+        {
+          country: customer.country,
+          city: customer.city,
+          subtotal: totals.subtotal,
+          items: cart,
+        },
+        ctrl.signal,
+      )
+      .then((res) => {
+        const opts = res.options || []
+        setShippingOptions(opts)
+        const current = opts.find((o) => o.id === selectedShippingId) || opts[0]
+        if (current) {
+          setSelectedShippingId(current.id)
+          setSelectedShippingAmount(current.amount)
+        }
+      })
+      .catch(() => {})
+      .finally(() => setLoadingShipping(false))
+    return () => ctrl.abort()
+  }, [customer.country, totals.subtotal, cart.length, provider])
+
+  useEffect(() => () => {
+    request.current?.abort()
+    setSelectedShippingAmount(null)
+  }, [setSelectedShippingAmount])
+
   useEffect(() => {
     if (result) document.getElementById('confirmation-heading')?.focus()
   }, [result])
+
+  const selectedPayment = paymentMethods.find((m) => m.id === selectedPaymentId) || paymentMethods[0]
+
   const submit = async (event: FormEvent) => {
     event.preventDefault()
     if (submitting.current) return
@@ -54,7 +163,12 @@ export default function Checkout() {
     submitting.current = true
     setBusy(true)
     setError('')
-    const fingerprint = JSON.stringify({ customer: clean, cart })
+    const fingerprint = JSON.stringify({
+      customer: clean,
+      cart,
+      shippingMethodId: selectedShippingId,
+      paymentMethodId: selectedPaymentId,
+    })
     if (attempt.current.fingerprint !== fingerprint)
       attempt.current = { fingerprint, key: crypto.randomUUID() }
     request.current = new AbortController()
@@ -65,11 +179,16 @@ export default function Checkout() {
           customer: clean,
           items: cart,
           idempotencyKey: attempt.current.key,
+          shippingMethodId: selectedShippingId || undefined,
+          paymentMethodId: selectedPaymentId || undefined,
+          paymentReference: paymentReference.trim() || undefined,
+          sessionToken: sessionToken || undefined,
         },
         request.current.signal,
       )
       setResult(order)
       clearCart()
+      setSelectedShippingAmount(null)
     } catch (e) {
       if (!request.current.signal.aborted)
         setError(
@@ -80,6 +199,7 @@ export default function Checkout() {
       setBusy(false)
     }
   }
+
   if (result)
     return (
       <div className="confirmation page-width">
@@ -95,15 +215,43 @@ export default function Checkout() {
             : t('Thank you for your order.')}
         </h1>
         <p>{t(result.message)}</p>
+        {result.paymentInstructions && (
+          <div className="checkout-notice">
+            <ShieldCheck size={20} />
+            <div>
+              <strong>{result.paymentMethodLabel || t('Payment instructions')}</strong>
+              <p>{result.paymentInstructions}</p>
+            </div>
+          </div>
+        )}
         <div className="order-reference">
           {t('Reference:')} <strong>{result.id}</strong>
         </div>
-        <Link to="/catalog" className="button primary">
-          {t('Keep exploring')}
-          <ArrowRight size={18} />
-        </Link>
+        <div className="account-actions-row">
+          {result.paymentRedirectUrl && (
+            <a
+              href={result.paymentRedirectUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="button primary"
+            >
+              {t('Complete online payment')}
+              <ArrowRight size={18} />
+            </a>
+          )}
+          {signedInCustomer && (
+            <Link to="/account/orders" className="button secondary">
+              {t('View order history')}
+            </Link>
+          )}
+          <Link to="/catalog" className="button primary">
+            {t('Keep exploring')}
+            <ArrowRight size={18} />
+          </Link>
+        </div>
       </div>
     )
+
   if (!cart.length)
     return (
       <EmptyState
@@ -111,6 +259,7 @@ export default function Checkout() {
         text="Add something to your bag before checking out."
       />
     )
+
   const fields: {
     key: Exclude<keyof Customer, 'country'>
     label: string
@@ -123,6 +272,9 @@ export default function Checkout() {
     { key: 'address', label: t('Street address'), autocomplete: 'street-address' },
     { key: 'city', label: t('City'), autocomplete: 'address-level2' },
   ]
+
+  const accountsEnabled = config.customerAccounts?.enabled !== false
+
   return (
     <div className="page-width checkout-page">
       <Link className="back-link" to="/cart">
@@ -133,14 +285,23 @@ export default function Checkout() {
         <span className="eyebrow">{t('ALMOST YOURS')}</span>
         <h1>{t('A few final details.')}</h1>
         <p>
-          {provider.mode === 'mock'
-            ? t('Explore the checkout experience. No real purchase will be made.')
-            : t('Tell us where your order should go.')}
+          {accountsEnabled && !signedInCustomer ? (
+            <>
+              {t('Have an account?')}{' '}
+              <Link to="/account/login?redirect=/checkout" className="text-link">
+                {t('Sign in to prefill & track your order')}
+              </Link>
+            </>
+          ) : provider.mode === 'mock' ? (
+            t('Explore the checkout experience. No real purchase will be made.')
+          ) : (
+            t('Tell us where your order should go.')
+          )}
         </p>
       </div>
       <div className="checkout-layout">
         <form onSubmit={submit} noValidate className="checkout-form">
-          <h2>{t('Contact & delivery')}</h2>
+          <h2>{t('1. Contact & delivery')}</h2>
           <fieldset disabled={busy}>
             <legend className="sr-only">{t('Customer information')}</legend>
             <div className="form-grid">
@@ -192,25 +353,116 @@ export default function Checkout() {
               </div>
             </div>
           </fieldset>
-          <div className="checkout-notice">
-            <ShieldCheck size={22} />
-            <div>
-              <strong>
-                {provider.mode === 'mock'
-                  ? t('A demonstration, from start to finish.')
-                  : t('Order request')}
-              </strong>
-              <p>
-                {provider.mode === 'mock'
-                  ? t(
-                      'Use sample contact details. They stay in this browser session and are not sent to a server.',
-                    )
-                  : t(
-                      'Your order is sent to the store for confirmation. Payment is handled separately by the store.',
-                    )}
-              </p>
-            </div>
+
+          {/* 2. Live Shipping Options */}
+          <div className="checkout-section-block">
+            <h2>{t('2. Shipping method')}</h2>
+            {loadingShipping ? (
+              <p className="muted-copy">{t('Calculating shipping rates…')}</p>
+            ) : (
+              <div className="option-cards-list" role="radiogroup" aria-label={t('Shipping method')}>
+                {shippingOptions.map((opt) => {
+                  const active = opt.id === selectedShippingId
+                  return (
+                    <label
+                      key={opt.id}
+                      className={`option-card ${active ? 'selected' : ''}`}
+                    >
+                      <input
+                        type="radio"
+                        name="shippingMethod"
+                        checked={active}
+                        onChange={() => {
+                          setSelectedShippingId(opt.id)
+                          setSelectedShippingAmount(opt.amount)
+                        }}
+                      />
+                      <Truck size={18} />
+                      <div className="option-card-copy">
+                        <strong>{opt.label}</strong>
+                        {(opt.description || opt.estimatedDelivery) && (
+                          <span>
+                            {[opt.description, opt.estimatedDelivery].filter(Boolean).join(' · ')}
+                          </span>
+                        )}
+                      </div>
+                      <strong className="option-card-price">
+                        {opt.isFree ? t('Complimentary') : <Money amount={opt.amount} />}
+                      </strong>
+                    </label>
+                  )
+                })}
+              </div>
+            )}
           </div>
+
+          {/* 3. Payment Method */}
+          <div className="checkout-section-block">
+            <h2>{t('3. Payment method')}</h2>
+            <div className="option-cards-list" role="radiogroup" aria-label={t('Payment method')}>
+              {paymentMethods.map((method) => {
+                const active = method.id === selectedPaymentId
+                const label = resolveLabelText(method.label, config.locale, method.id)
+                const desc = method.description
+                  ? resolveLabelText(method.description, config.locale, '')
+                  : undefined
+                const Icon =
+                  method.kind === 'visa'
+                    ? CreditCard
+                    : method.kind === 'whish_money'
+                      ? Smartphone
+                      : Banknote
+                return (
+                  <label key={method.id} className={`option-card ${active ? 'selected' : ''}`}>
+                    <input
+                      type="radio"
+                      name="paymentMethod"
+                      checked={active}
+                      onChange={() => setSelectedPaymentId(method.id)}
+                    />
+                    <Icon size={18} />
+                    <div className="option-card-copy">
+                      <strong>{label}</strong>
+                      {desc && <span>{desc}</span>}
+                    </div>
+                  </label>
+                )
+              })}
+            </div>
+
+            {selectedPayment && (selectedPayment.instructions || selectedPayment.accountPhone) && (
+              <div className="checkout-notice">
+                <ShieldCheck size={20} />
+                <div>
+                  <strong>{resolveLabelText(selectedPayment.label, config.locale, selectedPayment.id)}</strong>
+                  {selectedPayment.accountPhone && (
+                    <p>
+                      {t('Account / Phone')}: <strong>{selectedPayment.accountPhone}</strong>
+                    </p>
+                  )}
+                  {selectedPayment.instructions && (
+                    <p>{resolveLabelText(selectedPayment.instructions, config.locale, '')}</p>
+                  )}
+                </div>
+              </div>
+            )}
+
+            {selectedPayment &&
+              (selectedPayment.kind === 'whish_money' ||
+                selectedPayment.kind === 'bank_transfer') && (
+                <div className="auth-field" style={{ marginTop: '0.75rem' }}>
+                  <label htmlFor="payment-ref">{t('Transfer reference (optional)')}</label>
+                  <input
+                    id="payment-ref"
+                    type="text"
+                    placeholder={t('e.g. Whish transaction ID')}
+                    value={paymentReference}
+                    onChange={(e) => setPaymentReference(e.target.value)}
+                  />
+                </div>
+              )}
+          </div>
+
           {error && (
             <p className="inline-error" role="alert">
               {error}
@@ -221,7 +473,7 @@ export default function Checkout() {
               ? t('Submitting…')
               : provider.mode === 'mock'
                 ? t('Complete demo order')
-                : t('Submit order request')}
+                : t('Place order')}
             <ArrowRight size={18} />
           </button>
         </form>

@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, Leaf } from 'lucide-react'
 import { selectSectionCategories } from '../core/sections'
 import { useStore } from '../context/StoreContext'
 import { ProductCard, StoreLink } from '../components/Shared'
+import { CategoryVisual } from '../components/CategoryVisual'
 import {
   Brand,
   Navigation,
@@ -145,7 +146,7 @@ function Categories({ section }: { section: CategoriesSection }) {
         {categories.map((category, i) => (
           <Link key={category.id} className="home-room" to={`/catalog?category=${category.id}`}>
             <span className="home-room-number">0{i + 1}</span>
-            <img src={category.image} alt="" loading="lazy" width="600" height="520" />
+            <CategoryVisual name={category.name} image={category.image} index={i} />
             <div>
               <h3>{category.name}</h3>
               <p>{category.description}</p>

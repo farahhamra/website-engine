@@ -1,7 +1,7 @@
 import { useText } from '../core/i18n/useText'
 import type { ReactNode } from 'react'
 import { Link } from './StoreRouterLink'
-import { ArrowUpRight, Plus } from 'lucide-react'
+import { ArrowUpRight, Heart, Plus } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
 import { formatMoney } from '../core/cart'
 import type { z } from 'zod'
@@ -48,8 +48,10 @@ export function ProductCard({
 }) {
   const t = useText()
 
-  const { addToCart, config } = useStore()
+  const { addToCart, config, isWishlisted, toggleWishlist } = useStore()
   const card = { ...config.presentation.productCard, ...options }
+  const wishlistEnabled = config.customerAccounts?.enableWishlist !== false
+  const saved = isWishlisted(product.id)
   const preferred = product.variants.find((v) => v.id === preferredVariantId)
   const available = preferred
     ? preferred.stock > 0
@@ -70,6 +72,21 @@ export function ProductCard({
         </Link>
         {((card.showBadge && product.badge) || !available) && (
           <span className="product-badge">{!available ? t('Sold out') : product.badge}</span>
+        )}
+        {wishlistEnabled && (
+          <button
+            type="button"
+            className={`wishlist-toggle ${saved ? 'active' : ''}`}
+            aria-label={
+              saved
+                ? t('Remove {value0} from wishlist', { value0: product.name })
+                : t('Save {value0} to wishlist', { value0: product.name })
+            }
+            aria-pressed={saved}
+            onClick={() => void toggleWishlist(product.id, available?.id)}
+          >
+            <Heart size={16} fill={saved ? 'currentColor' : 'none'} />
+          </button>
         )}
         {card.quickAdd &&
           (requiresSelection ? (

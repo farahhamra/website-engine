@@ -2,6 +2,7 @@ import { useText } from '../core/i18n/useText'
 import { ArrowRight, ArrowUpRight, Compass, Mountain } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
 import { ProductCard, StoreLink } from '../components/Shared'
+import { CategoryVisual } from '../components/CategoryVisual'
 import {
   Brand,
   Navigation,
@@ -146,7 +147,7 @@ function Categories({ section }: { section: CategoriesSection }) {
             href={`/catalog?category=${category.id}`}
           >
             <div className="outdoor-route-image">
-              <img src={category.image} alt="" width="600" height="520" loading="lazy" />
+              <CategoryVisual name={category.name} image={category.image} index={i} />
               <span>{String(i + 1).padStart(2, '0')}</span>
             </div>
             <div className="outdoor-route-title">

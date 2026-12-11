@@ -9,6 +9,16 @@ import {
   sortSchema,
 } from './presentation'
 
+import {
+  customerAccountsSchema,
+  paymentMethodSchema,
+  shippingMethodSchema,
+  type CustomerOrder,
+  type CustomerProfile,
+  type ShippingRateOption,
+  type WishlistEntry,
+} from './commerce.types'
+export * from './commerce.types'
 const amount = z.number().int().nonnegative()
 export const variantSchema = z.object({
   id: z.string().min(1),
@@ -258,7 +268,11 @@ export const configSchema = z.object({
     shippingFee: amount,
     freeShippingThreshold: amount.optional(),
     notice: z.string(),
+    shippingMethods: z.array(shippingMethodSchema).optional(),
+    paymentMethods: z.array(paymentMethodSchema).optional(),
+    syncOrdersToErp: z.boolean().optional(),
   }),
+  customerAccounts: customerAccountsSchema.optional(),
 })
 export type StoreConfig = z.infer<typeof configSchema> & {
   engine?: import('./config/contracts').EngineConfig
@@ -285,10 +299,20 @@ export interface OrderInput {
   items: CartLine[]
   customer: Customer
   idempotencyKey: string
+  shippingMethodId?: string
+  paymentMethodId?: string
+  paymentReference?: string
+  notes?: string
+  sessionToken?: string
 }
 export interface OrderResult {
   id: string
+  orderNumber?: string
   status: 'demo' | 'received'
+  paymentStatus?: string
+  paymentMethodLabel?: string
+  paymentInstructions?: string
+  paymentRedirectUrl?: string
   message: string
 }
 export interface StoreData {
@@ -343,4 +367,51 @@ export interface DataProvider {
     context?: import('./collections/query').QueryContext,
   ): Promise<Category | undefined>
   placeOrder(input: OrderInput, signal?: AbortSignal): Promise<OrderResult>
+  quoteShipping?(
+    input: { country: string; city?: string; postalCode?: string; subtotal: number; items: CartLine[] },
+    signal?: AbortSignal,
+  ): Promise<{ options: ShippingRateOption[] }>
+  registerCustomer?(
+    input: {
+      fullName: string
+      email: string
+      password: string
+      phone?: string
+      defaultAddress?: string
+      defaultCity?: string
+      defaultCountry?: string
+      postalCode?: string
+      guestWishlist?: WishlistEntry[]
+    },
+    signal?: AbortSignal,
+  ): Promise<{ sessionToken: string; customer: CustomerProfile }>
+  loginCustomer?(
+    input: { email: string; password: string; guestWishlist?: WishlistEntry[] },
+    signal?: AbortSignal,
+  ): Promise<{ sessionToken: string; customer: CustomerProfile }>
+  logoutCustomer?(sessionToken: string, signal?: AbortSignal): Promise<void>
+  getCustomerSession?(
+    sessionToken: string,
+    signal?: AbortSignal,
+  ): Promise<{ customer: CustomerProfile | null }>
+  updateCustomerProfile?(
+    sessionToken: string,
+    patch: Partial<Pick<CustomerProfile, 'fullName' | 'phone' | 'defaultAddress' | 'defaultCity' | 'defaultCountry' | 'postalCode'>>,
+    signal?: AbortSignal,
+  ): Promise<{ customer: CustomerProfile }>
+  getWishlist?(sessionToken: string, signal?: AbortSignal): Promise<{ items: WishlistEntry[] }>
+  addWishlistItem?(
+    sessionToken: string,
+    item: { productId: string; variantId?: string },
+    signal?: AbortSignal,
+  ): Promise<{ items: WishlistEntry[] }>
+  removeWishlistItem?(
+    sessionToken: string,
+    productId: string,
+    signal?: AbortSignal,
+  ): Promise<{ items: WishlistEntry[] }>
+  listCustomerOrders?(
+    sessionToken: string,
+    signal?: AbortSignal,
+  ): Promise<{ orders: CustomerOrder[] }>
 }

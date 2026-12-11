@@ -3,6 +3,7 @@ import { Link } from '../components/StoreRouterLink'
 import { ArrowRight, ArrowUpRight } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
 import { ProductCard, StoreLink } from '../components/Shared'
+import { CategoryVisual } from '../components/CategoryVisual'
 import {
   Brand,
   Navigation,
@@ -129,7 +130,7 @@ function Categories({ section }: { section: CategoriesSection }) {
             key={category.id}
           >
             <div>
-              <img src={category.image} alt="" loading="lazy" width="600" height="520" />
+              <CategoryVisual name={category.name} image={category.image} index={i} />
             </div>
             <span className="fashion-collection-caption">
               <span className="eyebrow">

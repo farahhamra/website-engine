@@ -1926,3 +1926,497 @@ main:focus {
 .category-tabs button {
   min-height: 44px;
 }
+
+
+/* ==========================================================================
+   Editorial Category & Studio Product Placeholders
+   ========================================================================== */
+.category-editorial-visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 6 / 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background: linear-gradient(
+    145deg,
+    color-mix(in srgb, var(--surface, #f0f0eb) 92%, var(--accent, #263fec) 8%),
+    color-mix(in srgb, var(--background, #fafaf7) 85%, var(--surface, #f0f0eb) 15%)
+  );
+  border-radius: var(--radius, 6px);
+  color: var(--foreground, #202321);
+}
+
+.category-editorial-grid {
+  position: absolute;
+  inset: 0;
+  opacity: 0.14;
+  background-image:
+    linear-gradient(to right, currentColor 1px, transparent 1px),
+    linear-gradient(to bottom, currentColor 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.category-editorial-inner {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.25rem;
+  text-align: center;
+}
+
+.category-editorial-index {
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  opacity: 0.55;
+}
+
+.category-editorial-monogram {
+  font-family: var(--font-heading, serif);
+  font-size: clamp(2rem, 4vw, 3.25rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--accent, #263fec);
+}
+
+.category-editorial-label {
+  font-size: 0.78rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  opacity: 0.75;
+}
+
+.media-studio-placeholder {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  width: 100%;
+  background: linear-gradient(160deg, var(--surface, #f2f1ec), var(--background, #fafaf7));
+  border-radius: var(--radius, 6px);
+  color: var(--muted, #656963);
+}
+
+.media-studio-badge {
+  width: 48px;
+  height: 48px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: color-mix(in srgb, var(--foreground, #202321) 6%, transparent);
+}
+
+.media-studio-caption {
+  font-size: 0.78rem;
+  letter-spacing: 0.04em;
+  opacity: 0.75;
+}
+
+/* ==========================================================================
+   Header Account & Wishlist Controls + Card Wishlist Button
+   ========================================================================== */
+.header-icon-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.45rem 0.55rem;
+  border-radius: var(--radius, 6px);
+  color: inherit;
+  text-decoration: none;
+  transition: background-color 150ms ease;
+}
+
+.header-icon-link:hover {
+  background: color-mix(in srgb, currentColor 8%, transparent);
+}
+
+.wishlist-toggle {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  z-index: 3;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--foreground, #202321) 12%, transparent);
+  background: color-mix(in srgb, var(--background, #fff) 88%, transparent);
+  color: var(--foreground, #202321);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: transform 150ms ease, color 150ms ease, background-color 150ms ease;
+}
+
+.wishlist-toggle:hover {
+  transform: scale(1.06);
+}
+
+.wishlist-toggle.active {
+  color: #dc2626;
+  border-color: #dc2626;
+}
+
+/* ==========================================================================
+   Account, Auth, Wishlist, Orders & Checkout Option Cards
+   ========================================================================== */
+.account-page {
+  padding-block: 2.5rem 4rem;
+}
+
+.account-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 2rem;
+}
+
+.account-card {
+  background: var(--surface, #f5f5f0);
+  border: 1px solid color-mix(in srgb, var(--foreground, #202321) 10%, transparent);
+  border-radius: var(--radius, 8px);
+  padding: 1.75rem;
+}
+
+.auth-card {
+  max-width: 540px;
+  margin: 0 auto;
+}
+
+.auth-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 1.25rem;
+}
+
+.auth-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.auth-field label {
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.auth-field input {
+  padding: 0.7rem 0.85rem;
+  border-radius: var(--radius, 6px);
+  border: 1px solid color-mix(in srgb, var(--foreground, #202321) 18%, transparent);
+  background: var(--background, #fff);
+  color: var(--foreground, #202321);
+}
+
+.auth-switch {
+  margin-top: 1.25rem;
+  font-size: 0.9rem;
+  color: var(--muted, #666);
+}
+
+.account-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.75rem;
+}
+
+.account-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 1.25rem;
+  border-radius: var(--radius, 8px);
+  background: var(--surface, #f5f5f0);
+  border: 1px solid color-mix(in srgb, var(--foreground, #202321) 10%, transparent);
+  text-decoration: none;
+  color: inherit;
+}
+
+.account-stat-card strong {
+  display: block;
+  font-size: 1.25rem;
+}
+
+.account-stat-card span {
+  font-size: 0.82rem;
+  color: var(--muted, #666);
+}
+
+.account-dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.account-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+}
+
+.account-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.inline-success {
+  color: #15803d;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.recent-orders-list,
+.orders-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.recent-order-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius, 6px);
+  background: var(--background, #fff);
+  border: 1px solid color-mix(in srgb, var(--foreground, #202321) 10%, transparent);
+  text-decoration: none;
+  color: inherit;
+}
+
+.recent-order-row span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted, #666);
+}
+
+.recent-order-meta,
+.order-history-badges {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.order-status-pill,
+.order-payment-pill {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--accent, #263fec) 14%, transparent);
+  color: var(--accent, #263fec);
+}
+
+.order-payment-pill {
+  background: color-mix(in srgb, var(--foreground, #202321) 8%, transparent);
+  color: var(--foreground, #202321);
+}
+
+.order-history-card {
+  border-radius: var(--radius, 8px);
+  border: 1px solid color-mix(in srgb, var(--foreground, #202321) 12%, transparent);
+  background: var(--surface, #f5f5f0);
+  overflow: hidden;
+}
+
+.order-history-summary {
+  width: 100%;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  text-align: start;
+}
+
+.order-history-id {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.order-history-id span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted, #666);
+}
+
+.order-history-details {
+  padding: 1rem 1.25rem 1.25rem;
+  border-top: 1px solid color-mix(in srgb, var(--foreground, #202321) 10%, transparent);
+  background: var(--background, #fff);
+}
+
+.order-meta-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+  font-size: 0.85rem;
+  color: var(--muted, #666);
+  margin-bottom: 1rem;
+}
+
+.order-items-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.order-item-row {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.5rem 0;
+}
+
+.order-item-row img {
+  border-radius: var(--radius, 6px);
+  object-fit: cover;
+}
+
+.order-item-copy {
+  flex: 1;
+}
+
+.order-item-copy span {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted, #666);
+}
+
+.order-history-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid color-mix(in srgb, var(--foreground, #202321) 10%, transparent);
+}
+
+.order-totals-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  font-size: 0.88rem;
+}
+
+.wishlist-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.25rem;
+}
+
+.wishlist-card {
+  position: relative;
+  border-radius: var(--radius, 8px);
+  border: 1px solid color-mix(in srgb, var(--foreground, #202321) 10%, transparent);
+  background: var(--surface, #f5f5f0);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.wishlist-card-media img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+
+.wishlist-card-body {
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  flex: 1;
+}
+
+.wishlist-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: auto;
+  padding-top: 0.5rem;
+}
+
+.wishlist-badge-icon {
+  position: absolute;
+  top: 0.65rem;
+  right: 0.65rem;
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  background: var(--background, #fff);
+  color: #dc2626;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.checkout-section-block {
+  margin-top: 1.75rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid color-mix(in srgb, var(--foreground, #202321) 10%, transparent);
+}
+
+.option-cards-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+  margin-top: 0.85rem;
+}
+
+.option-card {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.9rem 1rem;
+  border-radius: var(--radius, 8px);
+  border: 1.5px solid color-mix(in srgb, var(--foreground, #202321) 14%, transparent);
+  background: var(--background, #fff);
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.option-card.selected {
+  border-color: var(--accent, #263fec);
+  background: color-mix(in srgb, var(--accent, #263fec) 5%, var(--background, #fff));
+}
+
+.option-card-copy {
+  flex: 1;
+}
+
+.option-card-copy span {
+  display: block;
+  font-size: 0.82rem;
+  color: var(--muted, #666);
+}
+
+.option-card-price {
+  white-space: nowrap;
+}

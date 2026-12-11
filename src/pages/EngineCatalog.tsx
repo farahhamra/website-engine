@@ -6,6 +6,7 @@ import { useCollection } from '../hooks/useCollection'
 import { useProductSearch } from '../hooks/useProductSearch'
 import { Dropdown } from '../components/Dropdown'
 import { ProductCard, EmptyState } from '../components/Shared'
+import { CategoryVisual } from '../components/CategoryVisual'
 import { SectionRenderer } from '../engine/SectionRenderer'
 import type { CollectionQuery, EngineSection } from '../core/config/contracts'
 export default function EngineCatalog() {
@@ -121,8 +122,14 @@ export default function EngineCatalog() {
           <span className="eyebrow">{catalog.eyebrow}</span>
           <h1>{category?.name ?? catalog.title}</h1>
           <p>{category?.description ?? catalog.description}</p>
-          {settings?.showImage && category?.image && (
-            <img className="category-cover" src={category.image} alt="" width="1200" height="450" />
+          {settings?.showImage && category && (
+            <CategoryVisual
+              className="category-cover"
+              name={category.name}
+              image={category.image}
+              width={1200}
+              height={450}
+            />
           )}
         </div>
         {catalog.showCategoryTabs && !categorySlug && (

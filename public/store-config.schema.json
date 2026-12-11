@@ -675,9 +675,138 @@
         "countries": { "minItems": 1, "type": "array", "items": { "type": "string" } },
         "shippingFee": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
         "freeShippingThreshold": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
-        "notice": { "type": "string" }
+        "notice": { "type": "string" },
+        "shippingMethods": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "label": {
+                "anyOf": [
+                  { "type": "string" },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "values": {
+                        "type": "object",
+                        "propertyNames": { "type": "string" },
+                        "additionalProperties": { "type": "string" }
+                      }
+                    },
+                    "required": ["values"]
+                  }
+                ]
+              },
+              "description": {
+                "anyOf": [
+                  { "type": "string" },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "values": {
+                        "type": "object",
+                        "propertyNames": { "type": "string" },
+                        "additionalProperties": { "type": "string" }
+                      }
+                    },
+                    "required": ["values"]
+                  }
+                ]
+              },
+              "estimatedDays": { "type": "string" },
+              "rateMinor": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+              "freeAboveMinor": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+              "countries": { "type": "array", "items": { "type": "string" } },
+              "enabled": { "default": true, "type": "boolean" }
+            },
+            "required": ["id", "label", "rateMinor"]
+          }
+        },
+        "paymentMethods": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "kind": {
+                "type": "string",
+                "enum": ["visa", "whish_money", "cod", "bank_transfer", "pickup"]
+              },
+              "label": {
+                "anyOf": [
+                  { "type": "string" },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "values": {
+                        "type": "object",
+                        "propertyNames": { "type": "string" },
+                        "additionalProperties": { "type": "string" }
+                      }
+                    },
+                    "required": ["values"]
+                  }
+                ]
+              },
+              "description": {
+                "anyOf": [
+                  { "type": "string" },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "values": {
+                        "type": "object",
+                        "propertyNames": { "type": "string" },
+                        "additionalProperties": { "type": "string" }
+                      }
+                    },
+                    "required": ["values"]
+                  }
+                ]
+              },
+              "instructions": {
+                "anyOf": [
+                  { "type": "string" },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "values": {
+                        "type": "object",
+                        "propertyNames": { "type": "string" },
+                        "additionalProperties": { "type": "string" }
+                      }
+                    },
+                    "required": ["values"]
+                  }
+                ]
+              },
+              "accountPhone": { "type": "string" },
+              "hostedCheckoutUrl": { "type": "string" },
+              "feeMinor": {
+                "default": 0,
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "enabled": { "default": true, "type": "boolean" }
+            },
+            "required": ["id", "kind", "label"]
+          }
+        },
+        "syncOrdersToErp": { "type": "boolean" }
       },
       "required": ["countries", "shippingFee", "notice"]
+    },
+    "customerAccounts": {
+      "type": "object",
+      "properties": {
+        "enabled": { "default": true, "type": "boolean" },
+        "allowRegistration": { "default": true, "type": "boolean" },
+        "allowGuestCheckout": { "default": true, "type": "boolean" },
+        "enableWishlist": { "default": true, "type": "boolean" },
+        "enableOrderHistory": { "default": true, "type": "boolean" }
+      }
     }
   },
   "required": [

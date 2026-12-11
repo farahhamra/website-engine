@@ -2,6 +2,7 @@ import { useText } from '../core/i18n/useText'
 import { ArrowRight, ArrowUpRight, Flower2 } from 'lucide-react'
 import { useStore } from '../context/StoreContext'
 import { ProductCard, StoreLink } from '../components/Shared'
+import { CategoryVisual } from '../components/CategoryVisual'
 import {
   Brand,
   Navigation,
@@ -127,7 +128,7 @@ function Categories({ section }: { section: CategoriesSection }) {
             className="beauty-ritual"
           >
             <div className="beauty-ritual-image">
-              <img src={category.image} alt="" width="600" height="600" loading="lazy" />
+              <CategoryVisual name={category.name} image={category.image} index={i} width={600} height={600} />
               <span>{String(i + 1).padStart(2, '0')}</span>
             </div>
             <div>

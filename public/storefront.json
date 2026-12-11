@@ -1,8 +1,13 @@
 {
   "mode": "api",
-  "configUrl": "http://localhost:5000/api/v2/plugins/e-commerce/storefront/public/ele-store/config?orgId=1",
-  "catalogUrl": "http://localhost:5000/api/v2/plugins/e-commerce/storefront/public/ele-store/catalog?orgId=1",
-  "productUrl": "http://localhost:5000/api/v2/plugins/e-commerce/storefront/public/ele-store/product?orgId=1",
-  "searchUrl": "http://localhost:5000/api/v2/plugins/e-commerce/storefront/public/ele-store/search?orgId=1",
-  "ordersUrl": "http://localhost:5000/api/v2/plugins/e-commerce/storefront/public/ele-store/orders?orgId=1"
+  "catalogCoverage": "complete",
+  "configUrl": "/api/v2/plugins/e-commerce/storefront/public/ele-store/config",
+  "catalogUrl": "/api/v2/plugins/e-commerce/storefront/public/ele-store/catalog",
+  "productUrl": "/api/v2/plugins/e-commerce/storefront/public/ele-store/product",
+  "categoryUrl": "/api/v2/plugins/e-commerce/storefront/public/ele-store/category",
+  "searchUrl": "/api/v2/plugins/e-commerce/storefront/public/ele-store/search",
+  "queryUrl": "/api/v2/plugins/e-commerce/storefront/public/ele-store/products/query",
+  "resolveUrl": "/api/v2/plugins/e-commerce/storefront/public/ele-store/entities/resolve",
+  "routesUrl": "/api/v2/plugins/e-commerce/storefront/public/ele-store/indexable-entities",
+  "ordersUrl": "/api/v2/plugins/e-commerce/storefront/public/ele-store/orders"
 }
