@@ -389,6 +389,38 @@ export interface DataProvider {
     input: { email: string; password: string; guestWishlist?: WishlistEntry[] },
     signal?: AbortSignal,
   ): Promise<{ sessionToken: string; customer: CustomerProfile }>
+  requestOtp?(
+    input: {
+      email: string
+      purpose: 'register' | 'login'
+      fullName?: string
+      password?: string
+      phone?: string
+      defaultAddress?: string
+      defaultCity?: string
+      defaultCountry?: string
+      postalCode?: string
+    },
+    signal?: AbortSignal,
+  ): Promise<{ sent: boolean; expiresInSeconds: number; message: string; devCode?: string }>
+  verifyOtp?(
+    input: {
+      email: string
+      code: string
+      purpose: 'register' | 'login'
+      guestWishlist?: WishlistEntry[]
+    },
+    signal?: AbortSignal,
+  ): Promise<{ sessionToken: string; customer: CustomerProfile }>
+  oauthLogin?(
+    input: {
+      provider: 'google' | 'apple'
+      idToken: string
+      fullName?: string
+      guestWishlist?: WishlistEntry[]
+    },
+    signal?: AbortSignal,
+  ): Promise<{ sessionToken: string; customer: CustomerProfile }>
   logoutCustomer?(sessionToken: string, signal?: AbortSignal): Promise<void>
   getCustomerSession?(
     sessionToken: string,

@@ -29,12 +29,22 @@ export const paymentMethodSchema = z.object({
   enabled: z.boolean().default(true),
 })
 
+export const customerOAuthSchema = z.object({
+  googleEnabled: z.boolean().default(false),
+  googleClientId: z.string().optional().default(''),
+  appleEnabled: z.boolean().default(false),
+  appleClientId: z.string().optional().default(''),
+})
+
 export const customerAccountsSchema = z.object({
   enabled: z.boolean().default(true),
   allowRegistration: z.boolean().default(true),
   allowGuestCheckout: z.boolean().default(true),
   enableWishlist: z.boolean().default(true),
   enableOrderHistory: z.boolean().default(true),
+  requireEmailOtp: z.boolean().optional().default(false),
+  allowOtpLogin: z.boolean().optional().default(true),
+  oauth: customerOAuthSchema.optional(),
 })
 
 export type ShippingMethodConfig = z.infer<typeof shippingMethodSchema>

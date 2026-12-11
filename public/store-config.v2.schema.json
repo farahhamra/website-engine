@@ -2035,7 +2035,18 @@
         "allowRegistration": { "default": true, "type": "boolean" },
         "allowGuestCheckout": { "default": true, "type": "boolean" },
         "enableWishlist": { "default": true, "type": "boolean" },
-        "enableOrderHistory": { "default": true, "type": "boolean" }
+        "enableOrderHistory": { "default": true, "type": "boolean" },
+        "requireEmailOtp": { "default": false, "type": "boolean" },
+        "allowOtpLogin": { "default": true, "type": "boolean" },
+        "oauth": {
+          "type": "object",
+          "properties": {
+            "googleEnabled": { "default": false, "type": "boolean" },
+            "googleClientId": { "default": "", "type": "string" },
+            "appleEnabled": { "default": false, "type": "boolean" },
+            "appleClientId": { "default": "", "type": "string" }
+          }
+        }
       }
     },
     "version": { "type": "number", "const": 2 },

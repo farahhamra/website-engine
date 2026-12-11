@@ -1,13 +1,13 @@
 {
   "$schema": "../../store-config.v2.schema.json",
   "version": 2,
-  "storeId": "ele-store",
+  "storeId": "electrohome",
   "template": "electronics",
   "brand": {
     "name": {
       "values": {
         "ar": "أوربت",
-        "en-US": "ORBIT"
+        "en-US": "ElectroHome"
       }
     },
     "tagline": {
@@ -22,6 +22,7 @@
         "en-US": "Considered technology. Extraordinary everyday."
       }
     },
+    "logo": "/files/storefront/storefront-1796985638655-fb152fa6f941.webp",
     "logoWidth": 160,
     "showSymbol": true
   },
@@ -297,7 +298,7 @@
       "title": {
         "values": {
           "ar": "أوربت",
-          "en-US": "ORBIT"
+          "en-US": "Home"
         }
       },
       "paths": {
@@ -319,7 +320,7 @@
             }
           },
           "type": "hero",
-          "image": "../../images/headphones-hero.svg",
+          "image": "/files/storefront/storefront-1796985716924-cc91b5ae57e4.webp",
           "style": {
             "tone": "template",
             "width": "template",

@@ -12,6 +12,9 @@ export interface CommerceBootstrapUrls {
   shippingRatesUrl?: string
   authLoginUrl?: string
   authRegisterUrl?: string
+  authRequestOtpUrl?: string
+  authVerifyOtpUrl?: string
+  authOAuthUrl?: string
   authLogoutUrl?: string
   authSessionUrl?: string
   profileUrl?: string
@@ -167,6 +170,74 @@ export function attachCommerceProvider(params: {
       defaultAddress: '',
       defaultCity: '',
       defaultCountry: getCurrentStore()?.config.checkout.countries[0] || '',
+      postalCode: '',
+      createdAt: new Date().toISOString(),
+    }
+    writeMockJson(getMockKey(storeId(), 'customer'), profile)
+    return { sessionToken: `mock-${crypto.randomUUID()}`, customer: profile }
+  }
+
+  provider.requestOtp = async (input, signal) => {
+    if (mode === 'api' && urls.authRequestOtpUrl) {
+      return fetchJson(resolve(urls.authRequestOtpUrl), signal, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      })
+    }
+    const devCode = '123456'
+    writeMockJson(getMockKey(storeId(), 'otp'), { ...input, code: devCode })
+    return {
+      sent: true,
+      expiresInSeconds: 600,
+      message: 'Demo OTP generated (use 123456).',
+      devCode,
+    }
+  }
+
+  provider.verifyOtp = async (input, signal) => {
+    if (mode === 'api' && urls.authVerifyOtpUrl) {
+      return fetchJson(resolve(urls.authVerifyOtpUrl), signal, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      })
+    }
+    const pending = readMockJson<any>(getMockKey(storeId(), 'otp'), null)
+    if (input.code !== (pending?.code || '123456')) {
+      throw new Error('Invalid verification code (demo code is 123456).')
+    }
+    const profile: CustomerProfile = {
+      id: Date.now(),
+      email: input.email.trim().toLowerCase(),
+      fullName: pending?.fullName || input.email.split('@')[0] || 'Demo Shopper',
+      phone: pending?.phone || '',
+      defaultAddress: pending?.defaultAddress || '',
+      defaultCity: pending?.defaultCity || '',
+      defaultCountry: pending?.defaultCountry || '',
+      postalCode: pending?.postalCode || '',
+      createdAt: new Date().toISOString(),
+    }
+    writeMockJson(getMockKey(storeId(), 'customer'), profile)
+    return { sessionToken: `mock-${crypto.randomUUID()}`, customer: profile }
+  }
+
+  provider.oauthLogin = async (input, signal) => {
+    if (mode === 'api' && urls.authOAuthUrl) {
+      return fetchJson(resolve(urls.authOAuthUrl), signal, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      })
+    }
+    const profile: CustomerProfile = {
+      id: Date.now(),
+      email: `${input.provider}-demo@example.com`,
+      fullName: input.fullName || `${input.provider.toUpperCase()} Demo User`,
+      phone: '',
+      defaultAddress: '',
+      defaultCity: '',
+      defaultCountry: '',
       postalCode: '',
       createdAt: new Date().toISOString(),
     }

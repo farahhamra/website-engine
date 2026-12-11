@@ -24,6 +24,29 @@ interface CustomerAuthContextValue {
     postalCode?: string
     guestWishlist?: WishlistEntry[]
   }) => Promise<CustomerProfile>
+  requestOtp: (input: {
+    email: string
+    purpose: 'register' | 'login'
+    fullName?: string
+    password?: string
+    phone?: string
+    defaultAddress?: string
+    defaultCity?: string
+    defaultCountry?: string
+    postalCode?: string
+  }) => Promise<{ sent: boolean; expiresInSeconds: number; message: string; devCode?: string }>
+  verifyOtp: (input: {
+    email: string
+    code: string
+    purpose: 'register' | 'login'
+    guestWishlist?: WishlistEntry[]
+  }) => Promise<CustomerProfile>
+  oauthLogin: (input: {
+    provider: 'google' | 'apple'
+    idToken: string
+    fullName?: string
+    guestWishlist?: WishlistEntry[]
+  }) => Promise<CustomerProfile>
   logout: () => Promise<void>
   updateProfile: (
     patch: Partial<
@@ -134,6 +157,56 @@ export function CustomerAuthProvider({
     [provider, persistToken],
   )
 
+  const requestOtp = useCallback(
+    async (input: {
+      email: string
+      purpose: 'register' | 'login'
+      fullName?: string
+      password?: string
+      phone?: string
+      defaultAddress?: string
+      defaultCity?: string
+      defaultCountry?: string
+      postalCode?: string
+    }) => {
+      if (!provider.requestOtp) throw new Error('Email OTP is not available.')
+      return provider.requestOtp(input)
+    },
+    [provider],
+  )
+
+  const verifyOtp = useCallback(
+    async (input: {
+      email: string
+      code: string
+      purpose: 'register' | 'login'
+      guestWishlist?: WishlistEntry[]
+    }) => {
+      if (!provider.verifyOtp) throw new Error('OTP verification is not available.')
+      const res = await provider.verifyOtp(input)
+      persistToken(res.sessionToken)
+      setCustomer(res.customer)
+      return res.customer
+    },
+    [provider, persistToken],
+  )
+
+  const oauthLogin = useCallback(
+    async (input: {
+      provider: 'google' | 'apple'
+      idToken: string
+      fullName?: string
+      guestWishlist?: WishlistEntry[]
+    }) => {
+      if (!provider.oauthLogin) throw new Error('Social sign-in is not available.')
+      const res = await provider.oauthLogin(input)
+      persistToken(res.sessionToken)
+      setCustomer(res.customer)
+      return res.customer
+    },
+    [provider, persistToken],
+  )
+
   const logout = useCallback(async () => {
     if (sessionToken && provider.logoutCustomer) {
       try {
@@ -167,7 +240,18 @@ export function CustomerAuthProvider({
 
   return (
     <CustomerAuthContext.Provider
-      value={{ customer, sessionToken, loading, login, register, logout, updateProfile }}
+      value={{
+        customer,
+        sessionToken,
+        loading,
+        login,
+        register,
+        requestOtp,
+        verifyOtp,
+        oauthLogin,
+        logout,
+        updateProfile,
+      }}
     >
       {children}
     </CustomerAuthContext.Provider>
