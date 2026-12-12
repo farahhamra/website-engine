@@ -2499,9 +2499,19 @@ main:focus {
   justify-content: center;
 }
 
+.social-google-btn {
+  width: 100%;
+  justify-content: center;
+  gap: 0.6rem;
+  background: #ffffff;
+  color: #1f1f1f;
+  border-color: #d4d4d8;
+}
+
 .social-apple-btn {
   width: 100%;
   justify-content: center;
+  gap: 0.6rem;
   background: #111111;
   color: #ffffff;
   border-color: #111111;

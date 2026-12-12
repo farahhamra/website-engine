@@ -42,8 +42,7 @@ export const customerAccountsSchema = z.object({
   allowGuestCheckout: z.boolean().default(true),
   enableWishlist: z.boolean().default(true),
   enableOrderHistory: z.boolean().default(true),
-  requireEmailOtp: z.boolean().optional().default(false),
-  allowOtpLogin: z.boolean().optional().default(true),
+  requireEmailOtp: z.boolean().optional().default(true),
   oauth: customerOAuthSchema.optional(),
 })
 

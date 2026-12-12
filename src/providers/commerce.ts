@@ -14,6 +14,7 @@ export interface CommerceBootstrapUrls {
   authRegisterUrl?: string
   authRequestOtpUrl?: string
   authVerifyOtpUrl?: string
+  authResetPasswordUrl?: string
   authOAuthUrl?: string
   authLogoutUrl?: string
   authSessionUrl?: string
@@ -177,6 +178,24 @@ export function attachCommerceProvider(params: {
     return { sessionToken: `mock-${crypto.randomUUID()}`, customer: profile }
   }
 
+  provider.resetPassword = async (input, signal) => {
+    if (mode === 'api' && urls.authResetPasswordUrl) {
+      return fetchJson(resolve(urls.authResetPasswordUrl), signal, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      })
+    }
+    const pending = readMockJson<any>(getMockKey(storeId(), 'otp'), null)
+    if (input.code !== (pending?.code || '123456')) {
+      throw new Error('Invalid verification code (demo code is 123456).')
+    }
+    return {
+      success: true,
+      message: 'Your password has been reset. You can now sign in with your new password.',
+    }
+  }
+
   provider.requestOtp = async (input, signal) => {
     if (mode === 'api' && urls.authRequestOtpUrl) {
       return fetchJson(resolve(urls.authRequestOtpUrl), signal, {
@@ -222,6 +241,24 @@ export function attachCommerceProvider(params: {
     return { sessionToken: `mock-${crypto.randomUUID()}`, customer: profile }
   }
 
+  provider.resetPassword = async (input, signal) => {
+    if (mode === 'api' && urls.authResetPasswordUrl) {
+      return fetchJson(resolve(urls.authResetPasswordUrl), signal, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      })
+    }
+    const pending = readMockJson<any>(getMockKey(storeId(), 'otp'), null)
+    if (input.code !== (pending?.code || '123456')) {
+      throw new Error('Invalid verification code (demo code is 123456).')
+    }
+    return {
+      success: true,
+      message: 'Your password has been reset. You can now sign in with your new password.',
+    }
+  }
+
   provider.oauthLogin = async (input, signal) => {
     if (mode === 'api' && urls.authOAuthUrl) {
       return fetchJson(resolve(urls.authOAuthUrl), signal, {
@@ -243,6 +280,24 @@ export function attachCommerceProvider(params: {
     }
     writeMockJson(getMockKey(storeId(), 'customer'), profile)
     return { sessionToken: `mock-${crypto.randomUUID()}`, customer: profile }
+  }
+
+  provider.resetPassword = async (input, signal) => {
+    if (mode === 'api' && urls.authResetPasswordUrl) {
+      return fetchJson(resolve(urls.authResetPasswordUrl), signal, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(input),
+      })
+    }
+    const pending = readMockJson<any>(getMockKey(storeId(), 'otp'), null)
+    if (input.code !== (pending?.code || '123456')) {
+      throw new Error('Invalid verification code (demo code is 123456).')
+    }
+    return {
+      success: true,
+      message: 'Your password has been reset. You can now sign in with your new password.',
+    }
   }
 
   provider.logoutCustomer = async (sessionToken, signal) => {

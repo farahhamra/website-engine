@@ -13,9 +13,8 @@ export default function AccountRegister() {
   const navigate = useNavigate()
   const [params] = useSearchParams()
   const { config, wishlist } = useStore()
-  const { register, requestOtp, verifyOtp } = useCustomerAuth()
+  const { requestOtp, verifyOtp } = useCustomerAuth()
 
-  const requireEmailOtp = Boolean(config.customerAccounts?.requireEmailOtp)
   const [form, setForm] = useState({
     fullName: '',
     email: '',
@@ -34,6 +33,30 @@ export default function AccountRegister() {
 
   const redirectTo = params.get('redirect') || '/account'
 
+  const sendRegistrationOtp = async () => {
+    setBusy(true)
+    setError('')
+    setInfoMsg('')
+    try {
+      const res = await requestOtp({
+        email: form.email.trim(),
+        purpose: 'register',
+        fullName: form.fullName.trim(),
+        password: form.password,
+        phone: form.phone.trim(),
+        defaultAddress: form.defaultAddress.trim(),
+        defaultCity: form.defaultCity.trim(),
+        defaultCountry: form.defaultCountry,
+      })
+      setOtpStep(true)
+      setInfoMsg(res.devCode ? `${res.message} (${res.devCode})` : res.message)
+    } catch (err) {
+      setError(err instanceof Error ? err.message : t('Registration failed. Please try again.'))
+    } finally {
+      setBusy(false)
+    }
+  }
+
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault()
     if (busy) return
@@ -49,41 +72,7 @@ export default function AccountRegister() {
       setError(t('Passwords do not match.'))
       return
     }
-    setBusy(true)
-    setError('')
-    setInfoMsg('')
-    try {
-      if (requireEmailOtp) {
-        const res = await requestOtp({
-          email: form.email.trim(),
-          purpose: 'register',
-          fullName: form.fullName.trim(),
-          password: form.password,
-          phone: form.phone.trim(),
-          defaultAddress: form.defaultAddress.trim(),
-          defaultCity: form.defaultCity.trim(),
-          defaultCountry: form.defaultCountry,
-        })
-        setOtpStep(true)
-        setInfoMsg(res.devCode ? `${res.message} (${res.devCode})` : res.message)
-      } else {
-        await register({
-          fullName: form.fullName.trim(),
-          email: form.email.trim(),
-          password: form.password,
-          phone: form.phone.trim(),
-          defaultAddress: form.defaultAddress.trim(),
-          defaultCity: form.defaultCity.trim(),
-          defaultCountry: form.defaultCountry,
-          guestWishlist: wishlist,
-        })
-        navigate(redirectTo)
-      }
-    } catch (err) {
-      setError(err instanceof Error ? err.message : t('Registration failed. Please try again.'))
-    } finally {
-      setBusy(false)
-    }
+    await sendRegistrationOtp()
   }
 
   const handleVerifyRegistrationOtp = async (e: FormEvent) => {
@@ -118,7 +107,7 @@ export default function AccountRegister() {
         <p>
           {otpStep
             ? t('Enter the 6-digit verification code sent to {email}.', { email: form.email })
-            : t('Save your wishlist across devices and track every order in one place.')}
+            : t('Verify your email address with a 6-digit code to create your account.')}
         </p>
 
         {otpStep ? (
@@ -148,17 +137,28 @@ export default function AccountRegister() {
               <ShieldCheck size={17} />
               {busy ? t('Verifying…') : t('Verify & create account')}
             </button>
-            <button
-              type="button"
-              className="text-link"
-              onClick={() => {
-                setOtpStep(false)
-                setOtpCode('')
-                setError('')
-              }}
-            >
-              {t('Back to registration details')}
-            </button>
+
+            <div style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', flexWrap: 'wrap' }}>
+              <button
+                type="button"
+                className="text-link"
+                disabled={busy}
+                onClick={() => void sendRegistrationOtp()}
+              >
+                {t('Resend verification code')}
+              </button>
+              <button
+                type="button"
+                className="text-link"
+                onClick={() => {
+                  setOtpStep(false)
+                  setOtpCode('')
+                  setError('')
+                }}
+              >
+                {t('Back to registration details')}
+              </button>
+            </div>
           </form>
         ) : (
           <>
@@ -259,15 +259,12 @@ export default function AccountRegister() {
 
               <button className="button primary" type="submit" disabled={busy}>
                 <UserPlus size={17} />
-                {busy
-                  ? t('Please wait…')
-                  : requireEmailOtp
-                    ? t('Send verification code')
-                    : t('Create account')}
+                {busy ? t('Sending code…') : t('Send verification code')}
               </button>
             </form>
 
             <SocialAuthButtons
+              mode="register"
               onSuccess={() => navigate(redirectTo)}
               onError={(msg) => setError(msg)}
             />

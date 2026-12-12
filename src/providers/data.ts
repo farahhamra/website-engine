@@ -26,6 +26,7 @@ const bootstrapSchema = z.discriminatedUnion('mode', [
   z.object({
     mode: z.literal('api'),
     revision: z.string().optional(),
+    bootstrapByHostUrl: z.string().optional(),
     configUrl: z.string(),
     catalogUrl: z.string(),
     productUrl: z.string(),
@@ -40,6 +41,7 @@ const bootstrapSchema = z.discriminatedUnion('mode', [
     authRegisterUrl: z.string().optional(),
     authRequestOtpUrl: z.string().optional(),
     authVerifyOtpUrl: z.string().optional(),
+    authResetPasswordUrl: z.string().optional(),
     authOAuthUrl: z.string().optional(),
     authLogoutUrl: z.string().optional(),
     authSessionUrl: z.string().optional(),
@@ -103,7 +105,30 @@ export async function createProvider(
 ): Promise<DataProvider> {
   const bootstrapUrl =
     import.meta.env.VITE_BOOTSTRAP_URL || `${import.meta.env.BASE_URL}storefront.json`
-  const rawBootstrap = await readJson(bootstrapUrl, signal)
+  let rawBootstrap = await readJson(bootstrapUrl, signal)
+  if (
+    rawBootstrap &&
+    typeof rawBootstrap === 'object' &&
+    (rawBootstrap as { mode?: string }).mode === 'api' &&
+    typeof (rawBootstrap as { bootstrapByHostUrl?: string }).bootstrapByHostUrl === 'string' &&
+    typeof window !== 'undefined' &&
+    window.location.hostname &&
+    !['localhost', '127.0.0.1'].includes(window.location.hostname)
+  ) {
+    try {
+      const hostEndpoint = new URL(
+        (rawBootstrap as { bootstrapByHostUrl: string }).bootstrapByHostUrl,
+        new URL(bootstrapUrl, document.baseURI),
+      )
+      hostEndpoint.searchParams.set('host', window.location.hostname)
+      const resolvedByHost = await readJson(hostEndpoint.href, signal)
+      if (resolvedByHost && typeof resolvedByHost === 'object') {
+        rawBootstrap = resolvedByHost
+      }
+    } catch {
+      // Fallback gracefully to static storefront.json bootstrap
+    }
+  }
   const mode = String((rawBootstrap as { mode?: string }).mode)
   const extension = !['mock', 'api'].includes(mode)
     ? (engine ?? (await import('../engine/installed')).installedEngine).provider(mode)
@@ -132,9 +157,20 @@ export async function createProvider(
         readJson(resolve(bootstrap.catalogUrl), signal),
       ])
       let catalog = originalCatalog
-      const rawConfig = config as { version?: number; routing?: { basePath?: string } }
+      const rawConfig = config as {
+        version?: number
+        routing?: { basePath?: string; useRootPathOnCustomDomain?: boolean }
+      }
+      const cfgBase =
+        rawConfig.version === 2 && rawConfig.routing?.basePath && rawConfig.routing.basePath !== '/'
+          ? `${rawConfig.routing.basePath.replace(/\/$/, '')}/`
+          : ''
+      const activePath = typeof window !== 'undefined' ? window.location.pathname : '/'
+      const useCfgBase =
+        Boolean(cfgBase) &&
+        (activePath === cfgBase.slice(0, -1) || activePath.startsWith(cfgBase))
       mediaBase = new URL(
-        rawConfig.version === 2 && rawConfig.routing?.basePath && rawConfig.routing.basePath !== '/' ? `${rawConfig.routing.basePath.replace(/\/$/, '')}/` : import.meta.env.BASE_URL,
+        useCfgBase ? cfgBase : import.meta.env.BASE_URL || '/',
         document.baseURI,
       ).href
       if (bootstrap.mode === 'api' && rawConfig.version === 2) {

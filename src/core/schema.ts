@@ -392,7 +392,7 @@ export interface DataProvider {
   requestOtp?(
     input: {
       email: string
-      purpose: 'register' | 'login'
+      purpose: 'register' | 'reset_password'
       fullName?: string
       password?: string
       phone?: string
@@ -407,11 +407,19 @@ export interface DataProvider {
     input: {
       email: string
       code: string
-      purpose: 'register' | 'login'
+      purpose: 'register'
       guestWishlist?: WishlistEntry[]
     },
     signal?: AbortSignal,
   ): Promise<{ sessionToken: string; customer: CustomerProfile }>
+  resetPassword?(
+    input: {
+      email: string
+      code: string
+      newPassword: string
+    },
+    signal?: AbortSignal,
+  ): Promise<{ success: boolean; message: string }>
   oauthLogin?(
     input: {
       provider: 'google' | 'apple'

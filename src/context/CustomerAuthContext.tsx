@@ -26,7 +26,7 @@ interface CustomerAuthContextValue {
   }) => Promise<CustomerProfile>
   requestOtp: (input: {
     email: string
-    purpose: 'register' | 'login'
+    purpose: 'register' | 'reset_password'
     fullName?: string
     password?: string
     phone?: string
@@ -38,9 +38,14 @@ interface CustomerAuthContextValue {
   verifyOtp: (input: {
     email: string
     code: string
-    purpose: 'register' | 'login'
+    purpose: 'register'
     guestWishlist?: WishlistEntry[]
   }) => Promise<CustomerProfile>
+  resetPassword: (input: {
+    email: string
+    code: string
+    newPassword: string
+  }) => Promise<{ success: boolean; message: string }>
   oauthLogin: (input: {
     provider: 'google' | 'apple'
     idToken: string
@@ -160,7 +165,7 @@ export function CustomerAuthProvider({
   const requestOtp = useCallback(
     async (input: {
       email: string
-      purpose: 'register' | 'login'
+      purpose: 'register' | 'reset_password'
       fullName?: string
       password?: string
       phone?: string
@@ -179,7 +184,7 @@ export function CustomerAuthProvider({
     async (input: {
       email: string
       code: string
-      purpose: 'register' | 'login'
+      purpose: 'register'
       guestWishlist?: WishlistEntry[]
     }) => {
       if (!provider.verifyOtp) throw new Error('OTP verification is not available.')
@@ -189,6 +194,14 @@ export function CustomerAuthProvider({
       return res.customer
     },
     [provider, persistToken],
+  )
+
+  const resetPassword = useCallback(
+    async (input: { email: string; code: string; newPassword: string }) => {
+      if (!provider.resetPassword) throw new Error('Password reset is not available.')
+      return provider.resetPassword(input)
+    },
+    [provider],
   )
 
   const oauthLogin = useCallback(
@@ -248,6 +261,7 @@ export function CustomerAuthProvider({
         register,
         requestOtp,
         verifyOtp,
+        resetPassword,
         oauthLogin,
         logout,
         updateProfile,

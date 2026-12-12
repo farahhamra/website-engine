@@ -31,6 +31,7 @@ const Information = lazy(() => import('../pages/Information'))
 const Wishlist = lazy(() => import('../pages/Wishlist'))
 const AccountLogin = lazy(() => import('../pages/AccountLogin'))
 const AccountRegister = lazy(() => import('../pages/AccountRegister'))
+const AccountResetPassword = lazy(() => import('../pages/AccountResetPassword'))
 const AccountDashboard = lazy(() => import('../pages/AccountDashboard'))
 const AccountOrders = lazy(() => import('../pages/AccountOrders'))
 function Loading() {
@@ -236,6 +237,11 @@ export function ApplicationContent({
                   element={<AccountRegister />}
                 />,
                 <Route
+                  key={prefix + 'account-reset-password'}
+                  path={prefix + 'account/reset-password'}
+                  element={<AccountResetPassword />}
+                />,
+                <Route
                   key={prefix + 'account-orders'}
                   path={prefix + 'account/orders'}
                   element={<AccountOrders />}
@@ -262,8 +268,18 @@ export default function EngineApplication({
   provider: DataProvider
 }) {
   const Router = data.config.engine?.routing.mode === 'history' ? BrowserRouter : HashRouter
-  const basename =
-    data.config.engine?.routing.mode === 'history' ? (data.config.engine.routing.basePath && data.config.engine.routing.basePath !== '/' ? data.config.engine.routing.basePath : import.meta.env.BASE_URL?.replace(/\/$/, '') || '/') : '/'
+  let basename = '/'
+  if (data.config.engine?.routing.mode === 'history') {
+    const configured =
+      data.config.engine.routing.basePath && data.config.engine.routing.basePath !== '/'
+        ? data.config.engine.routing.basePath.replace(/\/$/, '')
+        : import.meta.env.BASE_URL?.replace(/\/$/, '') || ''
+    if (configured && configured !== '/') {
+      const currentPath = typeof window !== 'undefined' ? window.location.pathname : configured
+      basename =
+        currentPath === configured || currentPath.startsWith(`${configured}/`) ? configured : '/'
+    }
+  }
   return (
     <Router basename={basename}>
       <ApplicationContent data={data} provider={provider} />

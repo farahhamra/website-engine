@@ -340,6 +340,10 @@ export const routingSchema = z
       .or(z.literal('/'))
       .default('/'),
     trailingSlash: z.enum(['always', 'never']).default('never'),
+    customDomain: z.string().max(253).optional(),
+    additionalDomains: z.array(z.string().max(253)).max(10).optional(),
+    useRootPathOnCustomDomain: z.boolean().optional().default(true),
+    forceHttps: z.boolean().optional().default(true),
   })
   .prefault({})
 const legacyShape = configSchema.shape

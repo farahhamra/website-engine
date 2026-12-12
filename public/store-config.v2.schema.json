@@ -2036,8 +2036,7 @@
         "allowGuestCheckout": { "default": true, "type": "boolean" },
         "enableWishlist": { "default": true, "type": "boolean" },
         "enableOrderHistory": { "default": true, "type": "boolean" },
-        "requireEmailOtp": { "default": false, "type": "boolean" },
-        "allowOtpLogin": { "default": true, "type": "boolean" },
+        "requireEmailOtp": { "default": true, "type": "boolean" },
         "oauth": {
           "type": "object",
           "properties": {
@@ -2431,7 +2430,15 @@
           "default": "never",
           "type": "string",
           "enum": ["always", "never"]
-        }
+        },
+        "customDomain": { "type": "string", "maxLength": 253 },
+        "additionalDomains": {
+          "maxItems": 10,
+          "type": "array",
+          "items": { "type": "string", "maxLength": 253 }
+        },
+        "useRootPathOnCustomDomain": { "default": true, "type": "boolean" },
+        "forceHttps": { "default": true, "type": "boolean" }
       },
       "additionalProperties": false
     },
