@@ -7,7 +7,18 @@ import { designCSS } from '../core/theme/styles'
 import { useEngine } from './Context'
 const CollectionSection = lazy(() => import('../sections/CollectionSection'))
 const ExtraSections = lazy(() => import('../sections/ExtraSections'))
+const ThemeSections = lazy(() => import('../sections/ThemeMerchSections'))
 const native = new Set(['hero', 'products', 'categories', 'banner', 'text', 'faq', 'benefits'])
+const themeSectionTypes = new Set([
+  'slideshow',
+  'bento-grid',
+  'marquee',
+  'stats-bar',
+  'feature-cards',
+  'tabbed-products',
+  'countdown-promo',
+  'newsletter-cta',
+])
 class SectionBoundary extends React.Component<
   { children: React.ReactNode; message: string },
   { failed: boolean }
@@ -46,7 +57,9 @@ export function SectionRenderer({ section }: { section: EngineSection }) {
       data-section-type={section.type}
       tabIndex={-1}
     >
-      {section.design && <style>{designCSS(section.design, '.' + className)}</style>}
+      {section.design && (
+        <style>{designCSS(section.design, '.' + className, config.engine?.theme.colorSchemes)}</style>
+      )}
       <SectionBoundary
         key={config.locale + section.id}
         message={t('This content is temporarily unavailable.')}
@@ -69,6 +82,8 @@ export function SectionRenderer({ section }: { section: EngineSection }) {
             <Custom section={section} />
           ) : section.type === 'collection' ? (
             <CollectionSection section={section} />
+          ) : themeSectionTypes.has(section.type) ? (
+            <ThemeSections section={section} />
           ) : (
             <ExtraSections section={section} />
           )}

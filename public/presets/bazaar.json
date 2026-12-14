@@ -1,0 +1,149 @@
+{
+  "$schema": "../store-config.v2.schema.json",
+  "version": 2,
+  "storeId": "bazaar-preset",
+  "template": "bazaar",
+  "brand": {
+    "name": { "values": { "en-US": "BAZAAR", "ar": "بازار" } },
+    "tagline": { "values": { "en-US": "High-velocity commerce for multi-department stores.", "ar": "متجر متعدد الأقسام بمعدل تحويل عالٍ." } },
+    "description": { "values": { "en-US": "Category pills, mega-search bar, discount badges, and urgent deal blocks.", "ar": "بحث سريع، شارات خصم، وأقسام واضحة لتجربة تسوق نشطة." } },
+    "logoWidth": 150,
+    "showSymbol": true
+  },
+  "currency": "USD",
+  "currencyDecimals": 2,
+  "theme": {
+    "background": "#FFFFFF",
+    "foreground": "#111827",
+    "accent": "#047857",
+    "accentText": "#FFFFFF",
+    "surface": "#F3F4F6",
+    "muted": "#4B5563",
+    "headingFont": "Plus Jakarta Sans",
+    "bodyFont": "Inter",
+    "radius": 12,
+    "contentWidth": 1340,
+    "bodySize": 15,
+    "buttonShape": "pill",
+    "buttonStyle": "solid",
+    "motion": "full",
+    "colorSchemes": {
+      "fresh": {
+        "label": "Emerald Market",
+        "background": "#FFFFFF",
+        "foreground": "#111827",
+        "surface": "#F3F4F6",
+        "muted": "#4B5563",
+        "accent": "#047857",
+        "accentText": "#FFFFFF",
+        "border": "#E5E7EB"
+      },
+      "deal": {
+        "label": "Flash Offer Green",
+        "background": "#064E3B",
+        "foreground": "#ECFDF5",
+        "surface": "#065F46",
+        "muted": "#A7F3D0",
+        "accent": "#FBBF24",
+        "accentText": "#111827",
+        "border": "#047857"
+      }
+    }
+  },
+  "presentation": {
+    "header": {
+      "variant": "utility-bar",
+      "showUtilityBar": true,
+      "sticky": true,
+      "density": "comfortable",
+      "showAnnouncement": true,
+      "showSearch": true,
+      "showTagline": true,
+      "searchLabel": { "values": { "en-US": "What are you shopping for today?", "ar": "عمّ تبحث اليوم؟" } }
+    },
+    "footer": {
+      "variant": "multi-column",
+      "showTrustBar": true,
+      "showCategories": true,
+      "showDescription": true,
+      "showWordmark": true,
+      "showLocale": true
+    },
+    "catalog": {
+      "layout": "sidebar",
+      "columns": 4,
+      "mobileColumns": 2,
+      "defaultSort": "featured",
+      "showCategoryTabs": true,
+      "filters": { "search": true, "brand": true, "price": true, "availability": true },
+      "eyebrow": { "values": { "en-US": "DEALS & STOCK", "ar": "العروض والمخزون" } },
+      "title": { "values": { "en-US": "Ready for pickup & delivery.", "ar": "جاهز للاستلام والتوصيل." } },
+      "description": { "values": { "en-US": "Browse stocked essentials across every department.", "ar": "تصفح المنتجات المتوفرة عبر جميع الأقسام." } }
+    },
+    "productCard": {
+      "variant": "elevated",
+      "imageRatio": "square",
+      "imageFit": "contain",
+      "showCategory": true,
+      "showBrand": true,
+      "showOptions": true,
+      "showBadge": true,
+      "quickAdd": true
+    },
+    "benefitsPosition": "end"
+  },
+  "navigation": [
+    { "label": { "values": { "en-US": "Shop all", "ar": "تسوّق الكل" } }, "destination": { "kind": "system", "route": "catalog" } }
+  ],
+  "footer": {
+    "text": { "values": { "en-US": "Transparent pricing, fast local support.", "ar": "أسعار واضحة ودعم محلي سريع." } },
+    "links": [{ "label": { "values": { "en-US": "Catalog", "ar": "الكتالوج" } }, "href": "/catalog" }],
+    "columns": [],
+    "socialLinks": []
+  },
+  "benefits": [
+    { "title": { "values": { "en-US": "In-Stock Guarantee", "ar": "توافر حقيقي" } }, "description": { "values": { "en-US": "Live ERP inventory counts.", "ar": "كميات محدثة مباشرة من النظام." } } }
+  ],
+  "checkout": {
+    "countries": ["Lebanon", "United States"],
+    "shippingFee": 500,
+    "notice": { "values": { "en-US": "Fast local fulfillment.", "ar": "توصيل محلي سريع." } }
+  },
+  "i18n": {
+    "defaultLocale": "en-US",
+    "locales": [
+      { "code": "en-US", "label": "English", "direction": "ltr" },
+      { "code": "ar", "label": "العربية", "direction": "rtl" }
+    ]
+  },
+  "collections": { "all": { "inStock": true, "limit": 8 } },
+  "pages": [
+    {
+      "id": "home",
+      "title": { "values": { "en-US": "Home", "ar": "الرئيسية" } },
+      "paths": { "en-US": "/", "ar": "/" },
+      "heading": "hero",
+      "sections": [
+        {
+          "id": "bazaar-hero",
+          "type": "hero",
+          "enabled": true,
+          "eyebrow": { "values": { "en-US": "LIVE INVENTORY", "ar": "مخزون فوري" } },
+          "title": { "values": { "en-US": "Everyday essentials delivered fast.", "ar": "أساسيات يومية بتوصيل سريع." } },
+          "description": { "values": { "en-US": "Built for high-SKU retail stores with fast category navigation and live deals.", "ar": "مصمم للمتاجر المتنوعة مع تنقل سريع وعروض مباشرة." } },
+          "image": "/store/images/outdoor/hero.jpg",
+          "imageAlt": { "values": { "en-US": "Bazaar storefront showcase", "ar": "واجهة متجر بازار" } },
+          "cta": { "label": { "values": { "en-US": "Shop catalog", "ar": "تسوّق الآن" } }, "href": "/catalog" }
+        },
+        {
+          "id": "bazaar-products",
+          "type": "products",
+          "enabled": true,
+          "eyebrow": { "values": { "en-US": "BEST SELLERS", "ar": "الأكثر مبيعاً" } },
+          "title": { "values": { "en-US": "Top picks in stock", "ar": "أبرز المتوفر" } },
+          "limit": 8
+        }
+      ]
+    }
+  ]
+}

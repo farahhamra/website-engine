@@ -7,6 +7,7 @@ export const linkSchema = z.object({
 export const sortSchema = z.enum(['featured', 'price-low', 'price-high', 'name'])
 export const benefitSchema = z.object({ title: z.string(), description: z.string() })
 const cardFields = {
+  variant: z.enum(['theme', 'minimal', 'bordered', 'elevated', 'tech-spec']),
   imageRatio: z.enum(['template', 'square', 'portrait', 'landscape']),
   imageFit: z.enum(['template', 'contain', 'cover']),
   showCategory: z.boolean(),
@@ -17,6 +18,7 @@ const cardFields = {
 }
 export const cardOverridesSchema = z.object(cardFields).partial()
 export const cardOptionsSchema = z.object({
+  variant: cardFields.variant.optional(),
   imageRatio: cardFields.imageRatio.default('template'),
   imageFit: cardFields.imageFit.default('template'),
   showCategory: cardFields.showCategory.default(true),
@@ -30,6 +32,8 @@ export const presentationSchema = z
     header: z
       .object({
         template: z.string().min(1).optional(),
+        variant: z.enum(['theme', 'minimal', 'centered', 'utility-bar', 'mega-search']).optional(),
+        showUtilityBar: z.boolean().optional(),
         sticky: z.boolean().default(false),
         density: z.enum(['comfortable', 'compact']).default('comfortable'),
         showAnnouncement: z.boolean().default(true),
@@ -41,6 +45,8 @@ export const presentationSchema = z
     footer: z
       .object({
         template: z.string().min(1).optional(),
+        variant: z.enum(['theme', 'multi-column', 'editorial-split', 'minimal']).optional(),
+        showTrustBar: z.boolean().optional(),
         showCategories: z.boolean().default(true),
         showDescription: z.boolean().default(true),
         showWordmark: z.boolean().default(true),

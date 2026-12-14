@@ -36,6 +36,13 @@ const allowed = new Set([
   'value',
   'details',
   'categoryName',
+  'badge',
+  'subtitle',
+  'detail',
+  'buttonLabel',
+  'disclaimer',
+  'placeholder',
+  'instructions',
 ])
 export function resolveContent(
   input: unknown,

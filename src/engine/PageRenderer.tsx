@@ -2,8 +2,10 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import type { EnginePage } from '../core/config/contracts'
 import { SectionRenderer } from './SectionRenderer'
+import { useStore } from '../context/StoreContext'
 import { designCSS } from '../core/theme/styles'
 export function PageRenderer({ page }: { page: EnginePage }) {
+  const { config } = useStore()
   const location = useLocation()
   useEffect(() => {
     let fragment = ''
@@ -42,7 +44,9 @@ export function PageRenderer({ page }: { page: EnginePage }) {
       .join('-')
   return (
     <article className={`engine-page ${className}`} data-page-id={page.id}>
-      {page.design && <style>{designCSS(page.design, '.' + className)}</style>}
+      {page.design && (
+        <style>{designCSS(page.design, '.' + className, config.engine?.theme.colorSchemes)}</style>
+      )}
       {page.heading === 'title' && (
         <div className="page-width page-intro">
           <h1>{page.title}</h1>

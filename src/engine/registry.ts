@@ -56,6 +56,11 @@ export function createStorefrontEngine(
     ['body', { id: 'body', family: 'DM Sans', fallback: 'sans-serif' }],
     ['heading', { id: 'heading', family: 'Cormorant Garamond', fallback: 'serif' }],
     ['arabic', { id: 'arabic', family: 'Noto Sans Arabic Variable', fallback: 'sans-serif' }],
+    ['inter', { id: 'inter', family: 'Inter', fallback: 'sans-serif' }],
+    ['space-grotesk', { id: 'space-grotesk', family: 'Space Grotesk', fallback: 'sans-serif' }],
+    ['plus-jakarta', { id: 'plus-jakarta', family: 'Plus Jakarta Sans', fallback: 'sans-serif' }],
+    ['fraunces', { id: 'fraunces', family: 'Fraunces', fallback: 'serif' }],
+    ['ibm-plex-mono', { id: 'ibm-plex-mono', family: 'IBM Plex Mono', fallback: 'monospace' }],
   ])
   for (const font of options.fonts ?? []) {
     if (fonts.has(font.id) || !/^[-a-z0-9]+$/.test(font.id))
@@ -63,7 +68,18 @@ export function createStorefrontEngine(
     fonts.set(font.id, Object.freeze({ ...font }))
   }
   const templates = Object.freeze([
-    ...(options.templates ?? ['electronics', 'fashion', 'home', 'beauty', 'outdoor']),
+    ...(options.templates ?? [
+      'volt',
+      'atelier',
+      'monolith',
+      'bazaar',
+      'nordic',
+      'electronics',
+      'fashion',
+      'home',
+      'beauty',
+      'outdoor',
+    ]),
   ])
   return Object.freeze({
     templates,

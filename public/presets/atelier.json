@@ -1,0 +1,149 @@
+{
+  "$schema": "../store-config.v2.schema.json",
+  "version": 2,
+  "storeId": "atelier-preset",
+  "template": "atelier",
+  "brand": {
+    "name": { "values": { "en-US": "ATELIER", "ar": "أتيليه" } },
+    "tagline": { "values": { "en-US": "Objects of quiet permanence.", "ar": "قطع مختارة تدوم بأناقة هادئة." } },
+    "description": { "values": { "en-US": "Warm editorial commerce with balanced serif display headings and generous rhythm.", "ar": "متجر تحريري دافئ بعناوين أنيقة وتنسيق رحب." } },
+    "logoWidth": 150,
+    "showSymbol": true
+  },
+  "currency": "USD",
+  "currencyDecimals": 2,
+  "theme": {
+    "background": "#FBF9F5",
+    "foreground": "#1C1917",
+    "accent": "#78350F",
+    "accentText": "#FFFFFF",
+    "surface": "#F4EFE6",
+    "muted": "#57534E",
+    "headingFont": "Fraunces",
+    "bodyFont": "Plus Jakarta Sans",
+    "radius": 6,
+    "contentWidth": 1240,
+    "bodySize": 15,
+    "buttonShape": "rounded",
+    "buttonStyle": "solid",
+    "motion": "full",
+    "colorSchemes": {
+      "parchment": {
+        "label": "Warm Parchment",
+        "background": "#FBF9F5",
+        "foreground": "#1C1917",
+        "surface": "#F4EFE6",
+        "muted": "#57534E",
+        "accent": "#78350F",
+        "accentText": "#FFFFFF",
+        "border": "#E7E0D6"
+      },
+      "espresso": {
+        "label": "Espresso Night",
+        "background": "#1C1917",
+        "foreground": "#FAFAF9",
+        "surface": "#292524",
+        "muted": "#A8A29E",
+        "accent": "#D97706",
+        "accentText": "#0F172A",
+        "border": "#44403C"
+      }
+    }
+  },
+  "presentation": {
+    "header": {
+      "variant": "centered",
+      "showUtilityBar": false,
+      "sticky": false,
+      "density": "comfortable",
+      "showAnnouncement": true,
+      "showSearch": true,
+      "showTagline": true,
+      "searchLabel": { "values": { "en-US": "Search pieces & collections", "ar": "ابحث عن القطع والمجموعات" } }
+    },
+    "footer": {
+      "variant": "editorial-split",
+      "showTrustBar": true,
+      "showCategories": true,
+      "showDescription": true,
+      "showWordmark": true,
+      "showLocale": true
+    },
+    "catalog": {
+      "layout": "toolbar",
+      "columns": 3,
+      "mobileColumns": 2,
+      "defaultSort": "featured",
+      "showCategoryTabs": true,
+      "filters": { "search": true, "brand": true, "price": true, "availability": true },
+      "eyebrow": { "values": { "en-US": "SEASONAL EDIT", "ar": "اختيارات الموسم" } },
+      "title": { "values": { "en-US": "Considered essentials.", "ar": "أساسيات منتقاة بعناية." } },
+      "description": { "values": { "en-US": "Crafted textures, refined proportions, lasting utility.", "ar": "خامات متقنة ونِسب متوازنة تدوم طويلاً." } }
+    },
+    "productCard": {
+      "variant": "minimal",
+      "imageRatio": "portrait",
+      "imageFit": "cover",
+      "showCategory": true,
+      "showBrand": false,
+      "showOptions": true,
+      "showBadge": true,
+      "quickAdd": true
+    },
+    "benefitsPosition": "end"
+  },
+  "navigation": [
+    { "label": { "values": { "en-US": "Collection", "ar": "المجموعة" } }, "destination": { "kind": "system", "route": "catalog" } }
+  ],
+  "footer": {
+    "text": { "values": { "en-US": "Curated craft for everyday living.", "ar": "حرفية منتقاة لحياة يومية أجمل." } },
+    "links": [{ "label": { "values": { "en-US": "Catalog", "ar": "الكتالوج" } }, "href": "/catalog" }],
+    "columns": [],
+    "socialLinks": []
+  },
+  "benefits": [
+    { "title": { "values": { "en-US": "Small-batch Quality", "ar": "جودة منتقاة" } }, "description": { "values": { "en-US": "Checked piece by piece.", "ar": "فحص دقيق لكل قطعة." } } }
+  ],
+  "checkout": {
+    "countries": ["Lebanon", "United States"],
+    "shippingFee": 800,
+    "notice": { "values": { "en-US": "Carefully packed and dispatched within 24 hours.", "ar": "تغليف بعناية وشحن خلال ٢٤ ساعة." } }
+  },
+  "i18n": {
+    "defaultLocale": "en-US",
+    "locales": [
+      { "code": "en-US", "label": "English", "direction": "ltr" },
+      { "code": "ar", "label": "العربية", "direction": "rtl" }
+    ]
+  },
+  "collections": { "featured": { "inStock": true, "limit": 8 } },
+  "pages": [
+    {
+      "id": "home",
+      "title": { "values": { "en-US": "Home", "ar": "الرئيسية" } },
+      "paths": { "en-US": "/", "ar": "/" },
+      "heading": "hero",
+      "sections": [
+        {
+          "id": "atelier-hero",
+          "type": "hero",
+          "enabled": true,
+          "eyebrow": { "values": { "en-US": "EDITORIAL STUDIO", "ar": "استوديو تحريري" } },
+          "title": { "values": { "en-US": "Quiet beauty built to stay.", "ar": "جمال هادئ يدوم معك." } },
+          "description": { "values": { "en-US": "Discover tactile objects shaped by warmth, balance, and clarity.", "ar": "اكتشف قطعاً مصنوعة بدقة ودفء وتوازن بصري." } },
+          "image": "/store/images/fashion/hero.jpg",
+          "imageAlt": { "values": { "en-US": "Atelier editorial showcase", "ar": "عرض تحريري" } },
+          "cta": { "label": { "values": { "en-US": "View collection", "ar": "عرض المجموعة" } }, "href": "/catalog" }
+        },
+        {
+          "id": "atelier-products",
+          "type": "products",
+          "enabled": true,
+          "eyebrow": { "values": { "en-US": "CURATED", "ar": "مختارات" } },
+          "title": { "values": { "en-US": "Signature pieces", "ar": "القطع المميزة" } },
+          "limit": 8
+        }
+      ]
+    }
+  ]
+}

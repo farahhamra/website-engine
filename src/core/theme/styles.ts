@@ -1,4 +1,4 @@
-import type { Design, Tokens } from '../config/contracts'
+import type { ColorSchemeEntry, Design, Tokens } from '../config/contracts'
 export type Device = 'mobile' | 'tablet' | 'desktop'
 export function resolveResponsive<T extends object>(
   layers: ({ base?: T; mobile?: T; tablet?: T; desktop?: T } | undefined)[],
@@ -157,9 +157,27 @@ export function tokenCSS(tokens: Tokens | undefined, scope: string) {
     }
   return css
 }
-export function designCSS(design: Design | undefined, scope: string) {
+export function designCSS(
+  design: Design | undefined,
+  scope: string,
+  colorSchemes?: Record<string, ColorSchemeEntry>,
+) {
   if (!design) return ''
   let css = tokenCSS(design.tokens, scope)
+  const scheme = design.colorScheme ? colorSchemes?.[design.colorScheme] : undefined
+  if (scheme) {
+    css += rule(scope, {
+      '--background': scheme.background,
+      '--foreground': scheme.foreground,
+      '--surface': scheme.surface,
+      '--muted': scheme.muted,
+      '--accent': scheme.accent,
+      '--accent-text': scheme.accentText,
+      '--border': scheme.border,
+      background: scheme.background,
+      color: scheme.foreground,
+    })
+  }
   for (const [device, v] of Object.entries(design.layout ?? {}))
     if (v) {
       css += wrap(
@@ -181,7 +199,7 @@ export function designCSS(design: Design | undefined, scope: string) {
       )
     }
   const gridSelectors =
-    '.product-grid,.home-favorites-grid,.fashion-product-edit,.beauty-product-shelf,.outdoor-equipment-grid,.tech-category-grid,.fashion-collection-grid,.beauty-ritual-grid,.outdoor-route-grid,.config-products-grid,.config-categories-grid,.engine-grid'
+    '.product-grid,.home-favorites-grid,.fashion-product-edit,.beauty-product-shelf,.outdoor-equipment-grid,.tech-category-grid,.fashion-collection-grid,.beauty-ritual-grid,.outdoor-route-grid,.config-products-grid,.config-categories-grid,.engine-grid,.engine-feature-grid,.engine-stats-grid'
   const mediaSelectors =
     '.hero,.beauty-hero,.home-journal,.fashion-story,.outdoor-dispatch,.beauty-note,.config-media'
   for (const [device, value] of Object.entries(design.layout ?? {})) {

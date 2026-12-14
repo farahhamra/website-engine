@@ -1,0 +1,147 @@
+{
+  "$schema": "../store-config.v2.schema.json",
+  "version": 2,
+  "storeId": "nordic-preset",
+  "template": "nordic",
+  "brand": {
+    "name": { "values": { "en-US": "NORDIC", "ar": "نورديك" } },
+    "tagline": { "values": { "en-US": "Calm organic geometry and generous breathing room.", "ar": "تنظيم هادئ ومساحات بصرية مريحة." } },
+    "description": { "values": { "en-US": "Soft sage and stone neutrals for skincare, lifestyle, and curated home setups.", "ar": "درجات هادئة ومحايدة لمنتجات العناية والمنزل." } },
+    "logoWidth": 150,
+    "showSymbol": true
+  },
+  "currency": "USD",
+  "currencyDecimals": 2,
+  "theme": {
+    "background": "#F6F7F4",
+    "foreground": "#1F2923",
+    "accent": "#2D4A3E",
+    "accentText": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "muted": "#526056",
+    "headingFont": "DM Sans",
+    "bodyFont": "Inter",
+    "radius": 14,
+    "contentWidth": 1240,
+    "bodySize": 15,
+    "buttonShape": "pill",
+    "buttonStyle": "solid",
+    "motion": "full",
+    "colorSchemes": {
+      "sage": {
+        "label": "Soft Sage",
+        "background": "#F6F7F4",
+        "foreground": "#1F2923",
+        "surface": "#FFFFFF",
+        "muted": "#526056",
+        "accent": "#2D4A3E",
+        "accentText": "#FFFFFF",
+        "border": "#E0E4DC"
+      },
+      "mist": {
+        "label": "Forest Mist",
+        "background": "#E8ECE4",
+        "foreground": "#1A241E",
+        "surface": "#F4F6F1",
+        "muted": "#4A594E",
+        "accent": "#1E3A2F",
+        "accentText": "#FFFFFF",
+        "border": "#CFD6C8"
+      }
+    }
+  },
+  "presentation": {
+    "header": {
+      "variant": "centered",
+      "showUtilityBar": false,
+      "sticky": false,
+      "density": "comfortable",
+      "showAnnouncement": true,
+      "showSearch": true,
+      "showTagline": false,
+      "searchLabel": { "values": { "en-US": "Search catalog", "ar": "ابحث في الكتالوج" } }
+    },
+    "footer": {
+      "variant": "minimal",
+      "showTrustBar": false,
+      "showCategories": true,
+      "showDescription": true,
+      "showWordmark": true,
+      "showLocale": true
+    },
+    "catalog": {
+      "layout": "toolbar",
+      "columns": 3,
+      "mobileColumns": 2,
+      "defaultSort": "featured",
+      "showCategoryTabs": true,
+      "filters": { "search": true, "brand": true, "price": true, "availability": true },
+      "eyebrow": { "values": { "en-US": "CALM SELECTION", "ar": "اختيارات هادئة" } },
+      "title": { "values": { "en-US": "Thoughtful essentials.", "ar": "أساسيات مدروسة." } },
+      "description": { "values": { "en-US": "Designed to integrate effortlessly into daily routines.", "ar": "مصممة لتنسجم بسهولة مع روتينك اليومي." } }
+    },
+    "productCard": {
+      "variant": "minimal",
+      "imageRatio": "portrait",
+      "imageFit": "contain",
+      "showCategory": true,
+      "showBrand": false,
+      "showOptions": true,
+      "showBadge": true,
+      "quickAdd": true
+    },
+    "benefitsPosition": "end"
+  },
+  "navigation": [
+    { "label": { "values": { "en-US": "Catalog", "ar": "المنتجات" } }, "destination": { "kind": "system", "route": "catalog" } }
+  ],
+  "footer": {
+    "text": { "values": { "en-US": "Simplicity that lasts.", "ar": "بساطة تدوم." } },
+    "links": [{ "label": { "values": { "en-US": "Catalog", "ar": "المنتجات" } }, "href": "/catalog" }],
+    "columns": [],
+    "socialLinks": []
+  },
+  "benefits": [],
+  "checkout": {
+    "countries": ["Lebanon", "United States"],
+    "shippingFee": 500,
+    "notice": { "values": { "en-US": "Dispatched neatly from our store.", "ar": "يُشحن بعناية من متجرنا." } }
+  },
+  "i18n": {
+    "defaultLocale": "en-US",
+    "locales": [
+      { "code": "en-US", "label": "English", "direction": "ltr" },
+      { "code": "ar", "label": "العربية", "direction": "rtl" }
+    ]
+  },
+  "collections": { "all": { "inStock": true, "limit": 8 } },
+  "pages": [
+    {
+      "id": "home",
+      "title": { "values": { "en-US": "Home", "ar": "الرئيسية" } },
+      "paths": { "en-US": "/", "ar": "/" },
+      "heading": "hero",
+      "sections": [
+        {
+          "id": "nordic-hero",
+          "type": "hero",
+          "enabled": true,
+          "eyebrow": { "values": { "en-US": "SOFT MINIMALISM", "ar": "بساطة ناعمة" } },
+          "title": { "values": { "en-US": "Calm design for daily ritual.", "ar": "تصميم هادئ لروتينك اليومي." } },
+          "description": { "values": { "en-US": "Clean proportions, gentle tones, and distraction-free product discovery.", "ar": "تناسب بصري مريح وتدرجات هادئة وتجربة تسوّق سلسة." } },
+          "image": "/store/images/beauty/hero.jpg",
+          "imageAlt": { "values": { "en-US": "Nordic calm storefront hero", "ar": "صورة نورديك الهادئة" } },
+          "cta": { "label": { "values": { "en-US": "Explore range", "ar": "استكشف التشكيلة" } }, "href": "/catalog" }
+        },
+        {
+          "id": "nordic-products",
+          "type": "products",
+          "enabled": true,
+          "eyebrow": { "values": { "en-US": "NEW", "ar": "جديد" } },
+          "title": { "values": { "en-US": "Gentle essentials", "ar": "أساسيات مختارة" } },
+          "limit": 8
+        }
+      ]
+    }
+  ]
+}

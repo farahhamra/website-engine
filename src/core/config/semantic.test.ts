@@ -110,3 +110,14 @@ it('rejects unsafe media, traversal and excessive nested columns while keeping t
   nested.pages[1].sections = [node]
   expect(validateStoreConfig(nested).diagnostics.some((d) => d.code === 'section.depth')).toBe(true)
 })
+
+it('validates all 5 universal theme presets in both English and Arabic with zero diagnostics', () => {
+  for (const id of ['volt', 'atelier', 'monolith', 'bazaar', 'nordic']) {
+    const preset = read(`public/presets/${id}.json`)
+    for (const locale of ['en-US', 'ar']) {
+      const result = validateStoreConfig(preset, { registry: installedEngine, locale })
+      if (!result.ok) throw new Error(`${id} (${locale}): ${JSON.stringify(result.diagnostics)}`)
+      expect(result.diagnostics).toEqual([])
+    }
+  }
+})

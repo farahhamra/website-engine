@@ -7,6 +7,7 @@ import { useStore } from '../context/StoreContext'
 import { SearchDialog } from './SearchDialog'
 import { pagePath } from '../core/routing/links'
 import { templates } from '../templates/registry'
+import { FlexibleFooter, FlexibleHeader } from '../themes/FlexibleChrome'
 
 export function Layout() {
   const t = useText()
@@ -59,20 +60,35 @@ export function Layout() {
       <a className="skip-link" href="#main">
         {t('Skip to content')}
       </a>
-      {page?.header !== false && (
-        <header.Header
-          onSearch={() => {
-            setMenuOpen(false)
-            setSearchOpen(true)
-          }}
-          menuOpen={menuOpen}
-          onMenuToggle={() => setMenuOpen((value) => !value)}
-        />
-      )}
+      {page?.header !== false &&
+        (config.presentation.header.variant && config.presentation.header.variant !== 'theme' ? (
+          <FlexibleHeader
+            onSearch={() => {
+              setMenuOpen(false)
+              setSearchOpen(true)
+            }}
+            menuOpen={menuOpen}
+            onMenuToggle={() => setMenuOpen((value) => !value)}
+          />
+        ) : (
+          <header.Header
+            onSearch={() => {
+              setMenuOpen(false)
+              setSearchOpen(true)
+            }}
+            menuOpen={menuOpen}
+            onMenuToggle={() => setMenuOpen((value) => !value)}
+          />
+        ))}
       <main id="main" tabIndex={-1}>
         <Outlet />
       </main>
-      {page?.footer !== false && <footer.Footer />}
+      {page?.footer !== false &&
+        (config.presentation.footer.variant && config.presentation.footer.variant !== 'theme' ? (
+          <FlexibleFooter />
+        ) : (
+          <footer.Footer />
+        ))}
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
       <div className={`toast ${notice ? 'visible' : ''}`} role="status">
         {notice && (

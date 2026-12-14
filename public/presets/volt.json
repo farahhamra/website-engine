@@ -1,0 +1,206 @@
+{
+  "$schema": "../store-config.v2.schema.json",
+  "version": 2,
+  "storeId": "volt-preset",
+  "template": "volt",
+  "brand": {
+    "name": { "values": { "en-US": "VOLT", "ar": "فولت" } },
+    "tagline": { "values": { "en-US": "Precision hardware & smart workspace.", "ar": "أجهزة دقيقة ومساحات عمل ذكية." } },
+    "description": { "values": { "en-US": "Flagship computing, clean power, and engineered peripherals curated for modern teams.", "ar": "حواسيب متطورة وطاقة مستقرة وملحقات احترافية للفرق العصرية." } },
+    "logoWidth": 160,
+    "showSymbol": true
+  },
+  "currency": "USD",
+  "currencyDecimals": 2,
+  "theme": {
+    "background": "#F8FAFC",
+    "foreground": "#0F172A",
+    "accent": "#2563EB",
+    "accentText": "#FFFFFF",
+    "surface": "#FFFFFF",
+    "muted": "#475569",
+    "headingFont": "Space Grotesk",
+    "bodyFont": "Inter",
+    "radius": 10,
+    "contentWidth": 1320,
+    "bodySize": 15,
+    "buttonShape": "rounded",
+    "buttonStyle": "solid",
+    "motion": "full",
+    "colorSchemes": {
+      "light": {
+        "label": "Crisp Frost",
+        "background": "#F8FAFC",
+        "foreground": "#0F172A",
+        "surface": "#FFFFFF",
+        "muted": "#475569",
+        "accent": "#2563EB",
+        "accentText": "#FFFFFF",
+        "border": "#E2E8F0"
+      },
+      "midnight": {
+        "label": "Midnight Studio",
+        "background": "#0B1120",
+        "foreground": "#F8FAFC",
+        "surface": "#111827",
+        "muted": "#94A3B8",
+        "accent": "#60A5FA",
+        "accentText": "#0B1120",
+        "border": "#1E293B"
+      },
+      "cobalt": {
+        "label": "Electric Surface",
+        "background": "#EFF6FF",
+        "foreground": "#0F172A",
+        "surface": "#FFFFFF",
+        "muted": "#334155",
+        "accent": "#1D4ED8",
+        "accentText": "#FFFFFF",
+        "border": "#BFDBFE"
+      }
+    }
+  },
+  "presentation": {
+    "header": {
+      "variant": "mega-search",
+      "showUtilityBar": true,
+      "sticky": true,
+      "density": "comfortable",
+      "showAnnouncement": true,
+      "showSearch": true,
+      "showTagline": true,
+      "searchLabel": { "values": { "en-US": "Search laptops, monitors, UPS, cables…", "ar": "ابحث عن اللابتوبات، الشاشات، UPS، الكابلات…" } }
+    },
+    "footer": {
+      "variant": "multi-column",
+      "showTrustBar": true,
+      "showCategories": true,
+      "showDescription": true,
+      "showWordmark": true,
+      "showLocale": true
+    },
+    "catalog": {
+      "layout": "sidebar",
+      "columns": 3,
+      "mobileColumns": 2,
+      "defaultSort": "featured",
+      "showCategoryTabs": true,
+      "filters": { "search": true, "brand": true, "price": true, "availability": true },
+      "eyebrow": { "values": { "en-US": "HARDWARE CATALOG", "ar": "كتالوج الأجهزة" } },
+      "title": { "values": { "en-US": "Engineered inventory, ready to ship.", "ar": "تجهيزات مدروسة وجاهزة للتوصيل." } },
+      "description": { "values": { "en-US": "Filter by category, brand, stock availability, or price tier.", "ar": "تصفّح حسب الفئة أو العلامة أو التوفر أو السعر." } }
+    },
+    "productCard": {
+      "variant": "tech-spec",
+      "imageRatio": "square",
+      "imageFit": "contain",
+      "showCategory": true,
+      "showBrand": true,
+      "showOptions": true,
+      "showBadge": true,
+      "quickAdd": true
+    },
+    "benefitsPosition": "end"
+  },
+  "announcement": { "values": { "en-US": "Same-day dispatch & verified hardware warranty across every order.", "ar": "شحن سريع وضمان موثّق على جميع الأجهزة." } },
+  "navigation": [
+    { "label": { "values": { "en-US": "Catalog", "ar": "المنتجات" } }, "destination": { "kind": "system", "route": "catalog" } },
+    { "label": { "values": { "en-US": "Featured", "ar": "المميزة" } }, "destination": { "kind": "system", "route": "catalog", "query": { "collection": "featured" } } }
+  ],
+  "footer": {
+    "text": { "values": { "en-US": "Built for demanding workspaces and reliable daily setups.", "ar": "مصمم لمساحات العمل المتطلبة والاستخدام اليومي الموثوق." } },
+    "links": [{ "label": { "values": { "en-US": "All products", "ar": "كل المنتجات" } }, "href": "/catalog" }],
+    "columns": [],
+    "socialLinks": []
+  },
+  "benefits": [
+    { "title": { "values": { "en-US": "Tested Hardware", "ar": "أجهزة مفحوصة" } }, "description": { "values": { "en-US": "Every unit inspected before dispatch.", "ar": "فحص دقيق لكل جهاز قبل التسليم." } } },
+    { "title": { "values": { "en-US": "Fast Delivery", "ar": "توصيل سريع" } }, "description": { "values": { "en-US": "Direct courier fulfillment across regions.", "ar": "توصيل مباشر لمختلف المناطق." } } },
+    { "title": { "values": { "en-US": "Dedicated Support", "ar": "دعم متخصص" } }, "description": { "values": { "en-US": "Pre-sales sizing and setup guidance.", "ar": "استشارة قبل الشراء ومساعدة في الإعداد." } } }
+  ],
+  "checkout": {
+    "countries": ["Lebanon", "United Arab Emirates", "United States"],
+    "shippingFee": 500,
+    "freeShippingThreshold": 15000,
+    "notice": { "values": { "en-US": "Orders are confirmed by our team prior to dispatch.", "ar": "يتم تأكيد الطلبات من فريقنا قبل الشحن." } }
+  },
+  "i18n": {
+    "defaultLocale": "en-US",
+    "locales": [
+      { "code": "en-US", "label": "English", "direction": "ltr" },
+      { "code": "ar", "label": "العربية", "direction": "rtl" }
+    ]
+  },
+  "collections": {
+    "featured": { "collectionIds": ["featured"], "inStock": true, "limit": 8 },
+    "new": { "collectionIds": ["new"], "sort": "newest", "limit": 8 },
+    "all": { "inStock": true, "limit": 8 }
+  },
+  "pages": [
+    {
+      "id": "home",
+      "title": { "values": { "en-US": "Home", "ar": "الرئيسية" } },
+      "paths": { "en-US": "/", "ar": "/" },
+      "heading": "hero",
+      "sections": [
+        {
+          "id": "volt-hero-slideshow",
+          "type": "slideshow",
+          "enabled": true,
+          "autoplay": true,
+          "intervalMs": 5500,
+          "height": "standard",
+          "slides": [
+            {
+              "id": "slide-1",
+              "badge": { "values": { "en-US": "FLAGSHIP DROP", "ar": "إصدار رئيسي" } },
+              "eyebrow": { "values": { "en-US": "PRECISION WORKSTATIONS", "ar": "محطات عمل دقيقة" } },
+              "title": { "values": { "en-US": "Build a setup that never slows down.", "ar": "ابنِ مساحة عمل لا تتباطأ أبداً." } },
+              "description": { "values": { "en-US": "Workstations, crisp IPS displays, UPS backup, and high-speed accessories stocked locally.", "ar": "أجهزة محمولة، شاشات عالية الوضوح، وحدات طاقة احتياطية وملحقات أصلية متوفرة فوراً." } },
+              "image": "/store/images/electronics/hero.jpg",
+              "imageAlt": { "values": { "en-US": "Modern precision electronics showcase", "ar": "عرض أجهزة إلكترونية حديثة" } },
+              "cta": { "label": { "values": { "en-US": "Explore catalog", "ar": "تصفح الكتالوج" } }, "destination": { "kind": "system", "route": "catalog" } }
+            }
+          ]
+        },
+        {
+          "id": "volt-marquee",
+          "type": "marquee",
+          "enabled": true,
+          "speed": "normal",
+          "pauseOnHover": true,
+          "items": [
+            { "label": { "values": { "en-US": "Enterprise Laptops", "ar": "لابتوبات احترافية" } } },
+            { "label": { "values": { "en-US": "100Hz IPS Monitors", "ar": "شاشات ١٠٠ هرتز" } } },
+            { "label": { "values": { "en-US": "Smart UPS & Power", "ar": "طاقة وحماية UPS" } } },
+            { "label": { "values": { "en-US": "POS & Barcode Systems", "ar": "أنظمة نقاط البيع" } } }
+          ]
+        },
+        {
+          "id": "volt-tabbed-products",
+          "type": "tabbed-products",
+          "enabled": true,
+          "eyebrow": { "values": { "en-US": "CURATED LINEUP", "ar": "تشكيلة مختارة" } },
+          "title": { "values": { "en-US": "Explore by collection", "ar": "تصفح حسب المجموعة" } },
+          "limit": 8,
+          "tabs": [
+            { "id": "tab-featured", "label": { "values": { "en-US": "Featured", "ar": "المميزة" } }, "collectionId": "featured" },
+            { "id": "tab-new", "label": { "values": { "en-US": "New arrivals", "ar": "وصل حديثاً" } }, "collectionId": "new" }
+          ]
+        },
+        {
+          "id": "volt-categories",
+          "type": "categories",
+          "enabled": true,
+          "eyebrow": { "values": { "en-US": "DEPARTMENTS", "ar": "الأقسام" } },
+          "title": { "values": { "en-US": "Shop by category", "ar": "تسوّق حسب الفئة" } }
+        },
+        {
+          "id": "volt-benefits",
+          "type": "benefits",
+          "enabled": true
+        }
+      ]
+    }
+  ]
+}

@@ -65,6 +65,11 @@
           "type": "object",
           "properties": {
             "template": { "type": "string", "minLength": 1 },
+            "variant": {
+              "type": "string",
+              "enum": ["theme", "minimal", "centered", "utility-bar", "mega-search"]
+            },
+            "showUtilityBar": { "type": "boolean" },
             "sticky": { "default": false, "type": "boolean" },
             "density": {
               "default": "comfortable",
@@ -82,6 +87,11 @@
           "type": "object",
           "properties": {
             "template": { "type": "string", "minLength": 1 },
+            "variant": {
+              "type": "string",
+              "enum": ["theme", "multi-column", "editorial-split", "minimal"]
+            },
+            "showTrustBar": { "type": "boolean" },
             "showCategories": { "default": true, "type": "boolean" },
             "showDescription": { "default": true, "type": "boolean" },
             "showWordmark": { "default": true, "type": "boolean" },
@@ -133,6 +143,10 @@
           "default": {},
           "type": "object",
           "properties": {
+            "variant": {
+              "type": "string",
+              "enum": ["theme", "minimal", "bordered", "elevated", "tech-spec"]
+            },
             "imageRatio": {
               "default": "template",
               "type": "string",
@@ -401,6 +415,10 @@
               "card": {
                 "type": "object",
                 "properties": {
+                  "variant": {
+                    "type": "string",
+                    "enum": ["theme", "minimal", "bordered", "elevated", "tech-spec"]
+                  },
                   "imageRatio": {
                     "type": "string",
                     "enum": ["template", "square", "portrait", "landscape"]

@@ -20,6 +20,56 @@ function lazyTemplate(loader: () => Promise<StorefrontTemplate>): StorefrontTemp
 }
 
 export const templates: Record<string, StorefrontTemplate> = {
+  volt: lazyTemplate(() =>
+    import('../themes/universalTheme').then((module) =>
+      module.createUniversalTheme({
+        id: 'volt',
+        headerVariant: 'mega-search',
+        footerVariant: 'multi-column',
+        cardVariant: 'tech-spec',
+      }),
+    ),
+  ),
+  atelier: lazyTemplate(() =>
+    import('../themes/universalTheme').then((module) =>
+      module.createUniversalTheme({
+        id: 'atelier',
+        headerVariant: 'centered',
+        footerVariant: 'editorial-split',
+        cardVariant: 'minimal',
+      }),
+    ),
+  ),
+  monolith: lazyTemplate(() =>
+    import('../themes/universalTheme').then((module) =>
+      module.createUniversalTheme({
+        id: 'monolith',
+        headerVariant: 'minimal',
+        footerVariant: 'editorial-split',
+        cardVariant: 'bordered',
+      }),
+    ),
+  ),
+  bazaar: lazyTemplate(() =>
+    import('../themes/universalTheme').then((module) =>
+      module.createUniversalTheme({
+        id: 'bazaar',
+        headerVariant: 'utility-bar',
+        footerVariant: 'multi-column',
+        cardVariant: 'elevated',
+      }),
+    ),
+  ),
+  nordic: lazyTemplate(() =>
+    import('../themes/universalTheme').then((module) =>
+      module.createUniversalTheme({
+        id: 'nordic',
+        headerVariant: 'centered',
+        footerVariant: 'minimal',
+        cardVariant: 'minimal',
+      }),
+    ),
+  ),
   electronics: lazyTemplate(() =>
     import('./electronics').then((module) => module.electronicsTemplate),
   ),

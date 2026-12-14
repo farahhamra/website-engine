@@ -146,9 +146,21 @@ export const tokensSchema = z.strictObject({
     )
     .optional(),
 })
+export const colorSchemeEntrySchema = z.strictObject({
+  label: z.string().min(1).max(60).optional(),
+  background: colorSchema,
+  foreground: colorSchema,
+  surface: colorSchema,
+  muted: colorSchema,
+  accent: colorSchema,
+  accentText: colorSchema,
+  border: colorSchema,
+})
+export type ColorSchemeEntry = z.infer<typeof colorSchemeEntrySchema>
 export const designSchema = z.strictObject({
   layout: responsive(layoutValueSchema).optional(),
   tokens: tokensSchema.optional(),
+  colorScheme: idSchema.optional(),
   background: z
     .strictObject({
       color: colorSchema.optional(),
@@ -313,6 +325,7 @@ export const categoryLayoutSchema = z.strictObject({
   before: z.array(nodeSchema).max(20).default([]),
   after: z.array(nodeSchema).max(20).default([]),
   showImage: z.boolean().default(true),
+  image: safeUrl.optional(),
   columns: z.number().int().min(1).max(4).optional(),
   query: querySchema.optional(),
 })
@@ -351,7 +364,12 @@ export const v2Schema = configSchema
   .omit({ version: true, sections: true, locale: true, navigation: true, theme: true })
   .extend({
     version: z.literal(2),
-    theme: legacyShape.theme.extend({ tokens: tokensSchema.optional() }).strict(),
+    theme: legacyShape.theme
+      .extend({
+        tokens: tokensSchema.optional(),
+        colorSchemes: z.record(idSchema, colorSchemeEntrySchema).optional(),
+      })
+      .strict(),
     i18n: i18nSchema,
     routing: routingSchema,
     pages: z.array(pageSchema).min(1).max(100),
@@ -533,6 +551,128 @@ export const extraSectionSchemas: Record<string, z.ZodType> = {
     collectionId: idSchema.optional(),
     query: querySchema.optional(),
     empty: z.enum(['omit', 'message']).default('message'),
+  }),
+  slideshow: z.strictObject({
+    ...sectionBaseV2,
+    type: z.literal('slideshow'),
+    autoplay: z.boolean().default(true),
+    intervalMs: z.number().int().min(2000).max(15000).default(5500),
+    height: z.enum(['compact', 'standard', 'tall']).default('standard'),
+    slides: z
+      .array(
+        z.strictObject({
+          id: idSchema,
+          eyebrow: textSchema.optional(),
+          title: textSchema,
+          description: textSchema.optional(),
+          image: safeUrl,
+          imageAlt: textSchema.default(''),
+          badge: textSchema.optional(),
+          cta: engineLinkSchema.optional(),
+          secondaryCta: engineLinkSchema.optional(),
+        }),
+      )
+      .min(1)
+      .max(8),
+  }),
+  'bento-grid': z.strictObject({
+    ...content,
+    type: z.literal('bento-grid'),
+    items: z
+      .array(
+        z.strictObject({
+          id: idSchema,
+          eyebrow: textSchema.optional(),
+          title: textSchema,
+          subtitle: textSchema.optional(),
+          image: safeUrl,
+          imageAlt: textSchema.default(''),
+          span: z.enum(['featured', 'wide', 'tall', 'standard']).default('standard'),
+          tone: z.enum(['light', 'dark', 'accent']).default('dark'),
+          link: engineLinkSchema,
+        }),
+      )
+      .min(1)
+      .max(8),
+  }),
+  marquee: z.strictObject({
+    ...sectionBaseV2,
+    type: z.literal('marquee'),
+    speed: z.enum(['slow', 'normal', 'fast']).default('normal'),
+    pauseOnHover: z.boolean().default(true),
+    items: z
+      .array(
+        z.strictObject({
+          label: textSchema,
+          link: engineLinkSchema.optional(),
+        }),
+      )
+      .min(1)
+      .max(24),
+  }),
+  'stats-bar': z.strictObject({
+    ...content,
+    type: z.literal('stats-bar'),
+    items: z
+      .array(
+        z.strictObject({
+          value: textSchema,
+          label: textSchema,
+          detail: textSchema.optional(),
+        }),
+      )
+      .min(1)
+      .max(6),
+  }),
+  'feature-cards': z.strictObject({
+    ...content,
+    type: z.literal('feature-cards'),
+    variant: z.enum(['grid', 'numbered', 'icon-strip']).default('grid'),
+    items: z
+      .array(
+        z.strictObject({
+          id: idSchema.optional(),
+          eyebrow: textSchema.optional(),
+          title: textSchema,
+          description: textSchema,
+          badge: textSchema.optional(),
+          link: engineLinkSchema.optional(),
+        }),
+      )
+      .min(1)
+      .max(8),
+  }),
+  'tabbed-products': z.strictObject({
+    ...content,
+    type: z.literal('tabbed-products'),
+    limit: z.number().int().min(1).max(24).default(8),
+    tabs: z
+      .array(
+        z.strictObject({
+          id: idSchema,
+          label: textSchema,
+          collectionId: idSchema.optional(),
+          query: querySchema.optional(),
+        }),
+      )
+      .min(1)
+      .max(8),
+  }),
+  'countdown-promo': z.strictObject({
+    ...content,
+    type: z.literal('countdown-promo'),
+    endsAt: z.string().min(4).max(60),
+    badge: textSchema.optional(),
+    image: safeUrl.optional(),
+    imageAlt: textSchema.default(''),
+    cta: engineLinkSchema.optional(),
+  }),
+  'newsletter-cta': z.strictObject({
+    ...content,
+    type: z.literal('newsletter-cta'),
+    placeholder: textSchema.optional(),
+    buttonLabel: textSchema.optional(),
+    disclaimer: textSchema.optional(),
   }),
 }
 export const nativeSectionSchemas = Object.fromEntries(

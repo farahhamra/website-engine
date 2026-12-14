@@ -276,7 +276,7 @@ function validateConfig(
           diagnostics.push(
             diagnostic('template.unknown', [...at, 'template'], 'Unregistered template'),
           )
-        if (type === 'hero' && section.enabled && ancestorEnabled) heroes++
+        if ((type === 'hero' || type === 'slideshow') && section.enabled && ancestorEnabled) heroes++
         if (type === 'columns')
           section.cells = (section.cells as { sections: Record<string, unknown>[] }[]).map(
             (cell, i) => ({

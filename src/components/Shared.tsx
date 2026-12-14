@@ -59,12 +59,17 @@ export function ProductCard({
       : undefined
     : product.variants.find((v) => v.stock > 0)
   const price = preferred?.price ?? Math.min(...product.variants.map((v) => v.price))
+  const compareAt =
+    preferred?.compareAtPrice ?? product.variants.find((v) => v.price === price)?.compareAtPrice
+  const discountPct =
+    compareAt && compareAt > price ? Math.round(((compareAt - price) / compareAt) * 100) : 0
   const requiresSelection = product.variants.some((v) => 'Size' in v.options)
   return (
     <article
       className="product-card"
       data-image-ratio={card.imageRatio}
       data-image-fit={card.imageFit}
+      data-card-variant={card.variant ?? 'theme'}
     >
       <div className="product-image-wrap">
         <Link to={`/products/${product.slug}`} tabIndex={-1} aria-hidden="true">
@@ -123,8 +128,16 @@ export function ProductCard({
             </p>
           )}
         </div>
-        <span className="product-price">
-          <Money amount={price} />
+        <span className="product-price-wrap">
+          {compareAt && compareAt > price && (
+            <span className="product-compare-price">
+              <Money amount={compareAt} />
+            </span>
+          )}
+          <span className="product-price">
+            <Money amount={price} />
+          </span>
+          {discountPct >= 5 && <span className="product-discount-pill">-{discountPct}%</span>}
         </span>
       </div>
     </article>

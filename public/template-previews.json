@@ -2,6 +2,71 @@
   "version": 1,
   "templates": [
     {
+      "id": "volt",
+      "name": "Volt — Flagship Tech Theme",
+      "demoBrand": "VOLT",
+      "image": {
+        "src": "template-previews/electronics.jpg",
+        "alt": "Volt Flagship Tech Theme preview",
+        "width": 1440,
+        "height": 1080
+      },
+      "configUrl": "presets/volt.json",
+      "catalogUrl": "catalogs/electronics.json"
+    },
+    {
+      "id": "atelier",
+      "name": "Atelier — Luxury Editorial Theme",
+      "demoBrand": "ATELIER",
+      "image": {
+        "src": "template-previews/fashion.jpg",
+        "alt": "Atelier Luxury Editorial Theme preview",
+        "width": 1440,
+        "height": 1080
+      },
+      "configUrl": "presets/atelier.json",
+      "catalogUrl": "catalogs/fashion.json"
+    },
+    {
+      "id": "monolith",
+      "name": "Monolith — Architectural Brutalist Theme",
+      "demoBrand": "MONOLITH",
+      "image": {
+        "src": "template-previews/home.jpg",
+        "alt": "Monolith Architectural Brutalist Theme preview",
+        "width": 1440,
+        "height": 1080
+      },
+      "configUrl": "presets/monolith.json",
+      "catalogUrl": "catalogs/home.json"
+    },
+    {
+      "id": "bazaar",
+      "name": "Bazaar — Multi-Department Marketplace Theme",
+      "demoBrand": "BAZAAR",
+      "image": {
+        "src": "template-previews/outdoor.jpg",
+        "alt": "Bazaar Multi-Department Marketplace Theme preview",
+        "width": 1440,
+        "height": 1080
+      },
+      "configUrl": "presets/bazaar.json",
+      "catalogUrl": "catalogs/outdoor.json"
+    },
+    {
+      "id": "nordic",
+      "name": "Nordic — Calm Organic Minimal Theme",
+      "demoBrand": "NORDIC",
+      "image": {
+        "src": "template-previews/beauty.jpg",
+        "alt": "Nordic Calm Organic Minimal Theme preview",
+        "width": 1440,
+        "height": 1080
+      },
+      "configUrl": "presets/nordic.json",
+      "catalogUrl": "catalogs/beauty.json"
+    },
+    {
       "id": "beauty",
       "name": "Beauty & skincare",
       "demoBrand": "SEREIN",

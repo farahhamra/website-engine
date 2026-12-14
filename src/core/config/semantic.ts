@@ -129,6 +129,28 @@ export function semanticDiagnostics(
               'Unknown collection',
             ),
           )
+    if (value.type === 'tabbed-products' && Array.isArray(value.tabs))
+      for (const [i, tab] of (value.tabs as { collectionId?: string }[]).entries())
+        if (tab.collectionId && !engine.collections[tab.collectionId])
+          out.push(
+            diagnostic(
+              'collection.reference',
+              [...path, 'tabs', i, 'collectionId'],
+              'Unknown collection',
+            ),
+          )
+    if (
+      typeof value.colorScheme === 'string' &&
+      value.colorScheme &&
+      (!engine.theme.colorSchemes || !engine.theme.colorSchemes[value.colorScheme])
+    )
+      out.push(
+        diagnostic(
+          'theme.color_scheme_missing',
+          [...path, 'colorScheme'],
+          `Unknown color scheme: ${value.colorScheme}`,
+        ),
+      )
     if (
       value.type === 'video' &&
       !(value.transcript || (Array.isArray(value.tracks) && value.tracks.length))
@@ -189,6 +211,24 @@ export function semanticDiagnostics(
         ),
       )
   }
+  for (const [schemeId, scheme] of Object.entries(engine.theme.colorSchemes ?? {})) {
+    for (const [fg, bg] of [
+      ['foreground', 'background'],
+      ['accentText', 'accent'],
+    ] as const) {
+      const a = luminance(scheme[fg]),
+        b = luminance(scheme[bg])
+      if ((Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05) < 4.5)
+        out.push(
+          diagnostic(
+            'contrast.low',
+            ['theme', 'colorSchemes', schemeId, fg],
+            `Color scheme "${schemeId}" ${fg}/${bg} contrast is below 4.5:1`,
+            'warning',
+          ),
+        )
+    }
+  }
   const parseCommerce = (
     raw: Record<string, unknown>[],
     prefix: (string | number)[],
@@ -215,7 +255,7 @@ export function semanticDiagnostics(
       if (seen.has(section.id))
         out.push(diagnostic('section.duplicate', [...path, 'id'], 'Duplicate section ID'))
       seen.add(section.id)
-      if (section.type === 'hero')
+      if (section.type === 'hero' || section.type === 'slideshow')
         out.push(
           diagnostic(
             'page.heading',
